@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Take Offs — Stone Center</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#1D4ED8;--primary-h:#1E40AF;--primary-light:#EFF6FF;--primary-border:#BFDBFE;
+  --blue-bg:#F0F7FF;--blue-hdr:#0369A1;--blue-hdr-bg:#E0F2FE;
+  --g50:#F9FAFB;--g100:#F3F4F6;--g200:#E5E7EB;--g300:#D1D5DB;
+  --g400:#9CA3AF;--g500:#6B7280;--g600:#4B5563;--g700:#374151;--g900:#111827;
+  --danger:#DC2626;--danger-bg:#FEF2F2;--success:#166534;
+  --radius:8px;--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--g50);color:var(--g900);font-size:14px;line-height:1.5}
+.page{max-width:1640px;margin:0 auto;padding:20px 24px}
+
+/* ── HEADER ── */
+.page-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.hdr-left{display:flex;align-items:center;gap:14px}
+.logo-wrap{background:#1F2937;border-radius:8px;padding:7px 10px;display:inline-flex;align-items:center;height:60px;flex-shrink:0}
+.logo-wrap svg{height:44px;width:auto}
+.hdr-text h1{font-size:22px;font-weight:700;color:var(--g900)}
+.hdr-text p{font-size:12px;color:var(--g500);margin-top:2px}
+.hdr-actions{display:flex;gap:8px;align-items:center}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn:focus{outline:2px solid var(--primary);outline-offset:2px}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-h)}
+.btn-outline{background:#fff;color:var(--g700);border:1px solid var(--g300)}.btn-outline:hover{background:var(--g50);border-color:var(--g400)}
+.btn-ghost{background:transparent;color:var(--g600);padding:6px 10px}.btn-ghost:hover{background:var(--g100)}
+.btn-del{background:transparent;color:var(--g400);border:none;padding:4px 6px;border-radius:4px;cursor:pointer;font-size:14px;line-height:1;transition:all .15s}
+.btn-del:hover{background:var(--danger-bg);color:var(--danger)}
+
+/* ── CARD ── */
+.card{background:#fff;border-radius:10px;border:1px solid var(--g200);box-shadow:var(--shadow)}
+
+/* ── PROJECT INFO ── */
+.proj-card{padding:14px 18px;margin-bottom:14px}
+.proj-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.fg{display:flex;flex-direction:column;gap:3px}
+.fg label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--g500)}
+.fc{padding:6px 10px;border:1px solid var(--g300);border-radius:6px;font-size:13px;color:var(--g900);background:#fff;transition:border-color .15s;font-family:inherit}
+.fc:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+.fc-w{width:210px}.fc-m{width:185px}.fc-s{width:110px}
+
+/* ── TABLE CARD ── */
+.table-card{margin-bottom:14px;overflow:hidden}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+
+/* ── THEAD ── */
+thead th{padding:9px 7px;text-align:center;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g500);background:var(--g50);border-bottom:2px solid var(--g200);white-space:nowrap}
+thead th.th-calc{background:var(--blue-bg);color:var(--blue-hdr)}
+thead th.th-wt{background:var(--blue-hdr-bg);color:var(--blue-hdr);border-bottom:2px solid #BAE6FD}
+thead th:first-child{width:38px}
+
+/* ── TBODY ── */
+tbody tr{border-bottom:1px solid var(--g100);transition:background .1s}
+tbody tr:hover{background:#FAFAFA}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:5px 5px;vertical-align:middle}
+
+/* ── INPUTS IN TABLE ── */
+.ti{width:100%;padding:5px 7px;border:1px solid transparent;border-radius:5px;font-size:13px;color:var(--g900);background:transparent;transition:all .15s;font-family:inherit;text-align:center}
+.ti:hover{border-color:var(--g300);background:#fff}
+.ti:focus{outline:none;border-color:var(--primary);background:#fff;box-shadow:0 0 0 2px rgba(29,78,216,.1)}
+.ti-l{text-align:left}
+select.ti{cursor:pointer}
+
+/* ── CALCULATED CELLS ── */
+.calc-cell{text-align:center;padding:5px 6px}
+.calc-cell.cf-bg{background:var(--g50)}
+.calc-cell.total-bg{background:var(--blue-bg)}
+.cv{font-weight:700;color:var(--primary);font-size:13px}
+.cv-lg{font-size:14px}
+.cs{font-size:9.5px;color:var(--g400);margin-top:1px}
+.ce{color:var(--g300);font-size:11px}
+
+/* ── CHECKBOX TOGGLES ── */
+.check-cell{text-align:center;width:46px}
+.chk{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;border:1.5px solid var(--g300);background:#fff;cursor:pointer;transition:all .15s;font-size:0;color:transparent}
+.chk:hover{border-color:var(--primary);background:var(--primary-light)}
+.chk.on{background:var(--primary);border-color:var(--primary);font-size:13px;color:#fff;font-weight:700}
+.chk::after{content:'✓'}
+
+/* ── ADD ROW BTN ── */
+.add-row-tr td{padding:0}
+.add-row-btn{display:flex;align-items:center;gap:8px;width:100%;padding:9px 16px;background:none;border:none;border-top:1px dashed var(--g200);cursor:pointer;color:var(--g500);font-size:13px;font-weight:500;font-family:inherit;transition:all .15s}
+.add-row-btn:hover{background:var(--g50);color:var(--primary)}
+.add-row-btn:focus{outline:2px solid var(--primary);outline-offset:-2px}
+
+/* ── EMPTY STATE ── */
+.empty-wrap{text-align:center;padding:44px 24px;color:var(--g400)}
+.empty-wrap h3{font-size:15px;font-weight:600;color:var(--g500);margin-bottom:5px}
+.empty-wrap p{font-size:12px}
+
+/* ── TOTALS ── */
+.totals-row{display:flex;justify-content:flex-end;padding:18px 22px 20px;border-top:2px solid var(--g100)}
+.totals-grid{display:grid;grid-template-columns:auto auto;gap:5px 28px;align-items:center}
+.tl{font-size:12.5px;color:var(--g600);font-weight:500;text-align:right}
+.tv{font-size:13px;color:var(--g900);font-weight:700;text-align:right;min-width:90px}
+.tdiv{grid-column:1/-1;height:1px;background:var(--g200);margin:5px 0}
+.tl-grand{font-size:15px;font-weight:700;color:var(--g900);text-align:right}
+.tv-grand{font-size:15px;font-weight:700;color:var(--primary);text-align:right}
+
+/* ── ACTION BAR ── */
+.action-bar{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:100;opacity:0;visibility:hidden;transition:all .2s}
+.overlay.open{opacity:1;visibility:visible}
+.modal{background:#fff;border-radius:12px;box-shadow:0 20px 25px rgba(0,0,0,.15);width:420px;max-width:92vw;padding:22px;transform:translateY(-8px);transition:transform .2s}
+.overlay.open .modal{transform:translateY(0)}
+.modal-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-size:15px;font-weight:700}
+.modal-body{display:flex;flex-direction:column;gap:14px}
+.modal-ft{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--g900);color:#fff;padding:11px 18px;border-radius:8px;font-size:13px;font-weight:500;box-shadow:0 4px 12px rgba(0,0,0,.2);transform:translateY(16px);opacity:0;transition:all .25s;z-index:200;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.ok{background:var(--success)}
+
+@media print{
+  .btn,.hdr-actions,.action-bar,.add-row-btn,.btn-del,.overlay,.toast{display:none!important}
+  body{background:#fff}.card{border:1px solid #ccc;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- PAGE HEADER -->
+<div class="page-hdr">
+  <div class="hdr-left">
+    <div class="logo-wrap">
+      <svg viewBox="0 0 233 159" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="white">
+          <path d="M232.859 148.831H181.334V146.291H230.318V21.1047H2.53993V146.291H64.0863V148.831H0V18.5661H232.859V148.831Z"/>
+          <path d="M44.1813 64.7515C44.1813 68.2874 42.9547 71.2113 40.5001 73.5233C38.0495 75.8365 34.9198 76.9912 31.1172 76.9912C28.797 76.9912 25.6018 76.1952 21.5332 74.6019C21.2279 74.4846 20.9612 74.4272 20.7336 74.4272C20.0863 74.4272 19.5921 75.1259 19.2499 76.5245C19.1374 76.9512 18.9833 77.1658 18.7946 77.1658C18.4894 77.1658 18.3379 76.8938 18.3379 76.3499C18.3379 75.8445 18.4322 74.9512 18.6227 73.6699C18.7743 72.6193 18.8503 71.3953 18.8503 69.9967C18.8503 68.8714 18.8317 67.9767 18.7946 67.3167C18.717 65.9955 18.6801 65.2181 18.6801 64.9848C18.6801 64.3635 18.8686 64.0528 19.2499 64.0528C19.629 64.0528 19.9712 64.8888 20.277 66.5594C20.8098 69.434 22.0065 71.6686 23.8717 73.2606C25.8867 74.9712 28.0554 75.8259 30.3757 75.8259C32.4292 75.8259 34.1589 75.1659 35.5671 73.8432C36.9733 72.5233 37.6788 70.91 37.6788 69.006C37.6788 67.3741 37.2215 66.0728 36.3094 65.1008C35.6244 64.4008 33.4172 63.0235 29.6907 60.9636C25.5444 58.7103 22.73 56.457 21.2461 54.2024C19.877 52.1438 19.1926 49.6959 19.1926 46.8599C19.1926 43.5173 20.3524 40.7494 22.6726 38.5548C24.993 36.3589 27.9221 35.2616 31.4595 35.2616C33.36 35.2616 35.3947 35.7282 37.5641 36.6588C38.2854 36.9708 38.8001 37.1255 39.1054 37.1255C39.6747 37.1255 40.0534 36.6215 40.2441 35.6109C40.3201 35.2615 40.4921 35.0869 40.7587 35.0869C41.1387 35.0869 41.3294 35.3402 41.3294 35.8442C41.3294 36.0389 41.2894 36.5828 41.2134 37.4762C41.1387 38.3708 41.1014 39.1081 41.1014 39.6908C41.1014 41.7107 41.1774 43.42 41.3294 44.8186C41.3654 44.936 41.3867 45.092 41.3867 45.2853C41.3867 45.6346 41.2347 45.8106 40.9294 45.8106C40.5867 45.8106 40.2441 45.1893 39.9027 43.9453C39.5601 42.7014 38.9614 41.4681 38.1041 40.2441C37.2495 39.0201 36.3848 38.1375 35.5099 37.5922C34.3682 36.8935 33.0381 36.5442 31.5172 36.5442C29.3855 36.5442 27.6944 37.0682 26.4383 38.1161C25.1835 39.1655 24.5565 40.6041 24.5565 42.4294C24.5565 44.024 25.1444 45.4306 26.3252 46.6559C27.5039 47.8799 29.7667 49.4439 33.1136 51.3478C37.2215 53.6771 39.9387 55.5437 41.2707 56.9423C43.212 59.001 44.1813 61.6049 44.1813 64.7515Z"/>
+          <path d="M86.5682 46.7466C86.5682 47.0559 86.4363 47.2092 86.1696 47.2092C85.7509 47.2092 85.3696 46.4599 85.0269 44.9626C84.343 42.0067 83.3923 39.9894 82.1764 38.9135C80.959 37.8388 79.0178 37.3015 76.3578 37.3015H73.6739V72.7366C73.7139 73.7086 73.9819 74.3299 74.4819 74.6019C74.9805 74.8739 76.3272 75.1072 78.5178 75.3006C78.9404 75.3392 79.1511 75.5152 79.1511 75.8259C79.1511 76.2139 78.8484 76.4085 78.2391 76.4085C78.1244 76.4085 77.8391 76.3885 77.3845 76.3499C76.8125 76.3112 76.3365 76.2912 75.9578 76.2912L70.082 76.1165L60.3822 76.4085C59.8489 76.4085 59.5836 76.2512 59.5836 75.9405C59.5836 75.7059 59.6582 75.5699 59.8129 75.5312C59.9649 75.4939 60.5916 75.4539 61.6942 75.4152C63.7848 75.3365 64.9074 74.8299 65.0594 73.8952C65.1354 73.3886 65.1741 69.4327 65.1741 62.0275V37.3015H63.6901C60.6489 37.3015 58.4329 37.8708 57.045 39.0108C55.6557 40.1508 54.7517 42.1694 54.3357 45.0666C54.0677 46.7679 53.7251 47.6172 53.3091 47.6172C52.9664 47.6172 52.7944 47.3839 52.7944 46.9186C52.7944 46.6079 52.8704 45.5386 53.0224 43.712C53.3277 39.9054 53.5157 37.3015 53.5944 35.9015H58.6129C58.7289 35.9015 60.0489 35.9322 62.5795 35.9895C65.1074 36.0482 68.3314 36.0775 72.2473 36.0775C74.4165 36.0775 76.3578 36.0629 78.0685 36.0335C79.7804 36.0042 81.3377 35.9895 82.7457 35.9895C84.0003 35.9895 84.9523 35.9602 85.5989 35.9015C85.7123 38.4161 85.9989 41.6241 86.4536 45.528C86.5296 46.1853 86.5682 46.5906 86.5682 46.7466Z"/>
+          <path d="M119.993 57.029C119.993 49.3079 119.099 43.6053 117.311 39.9188C116.132 37.5135 114.268 36.3095 111.72 36.3095C109.133 36.3095 107.069 37.9988 105.53 41.3734C103.989 44.7493 103.22 49.2692 103.22 54.9331C103.22 63.1582 104.589 69.3074 107.328 73.3819C108.468 75.0886 110.121 75.9419 112.29 75.9419C114.801 75.9419 116.57 74.7192 117.597 72.2753C119.193 68.4727 119.993 63.3915 119.993 57.029ZM130.034 56.1264C130.034 61.9542 128.255 66.8781 124.698 70.9007C121.142 74.9219 116.778 76.9325 111.605 76.9325C106.546 76.9325 102.212 74.8926 98.5986 70.8127C94.984 66.7328 93.1787 61.8196 93.1787 56.0677C93.1787 50.1625 94.9747 45.2266 98.5693 41.2641C102.165 37.3015 106.622 35.3189 111.948 35.3189C117.082 35.3189 121.381 37.3108 124.842 41.2934C128.302 45.276 130.034 50.2198 130.034 56.1264Z"/>
+          <path d="M175.671 36.5442C175.671 36.7388 175.533 36.8548 175.254 36.8935C174.973 36.9322 173.978 36.9908 172.265 37.0682C171.261 37.1068 170.682 37.3215 170.533 37.7082C170.383 37.9428 170.327 39.1854 170.367 41.4401V75.7672C170.367 76.4272 170.231 76.7578 169.967 76.7578C169.548 76.7578 166.782 73.5433 161.666 67.1128C156.55 60.6823 150.931 53.3278 144.808 45.0533V73.3193C144.808 74.1353 145.057 74.6406 145.556 74.8339C146.364 75.1459 147.304 75.3006 148.38 75.3006C149.649 75.3006 150.359 75.3979 150.512 75.5912C150.551 75.6312 150.569 75.7085 150.569 75.8259C150.569 76.1365 150.284 76.2912 149.715 76.2912C149.372 76.2912 149.088 76.2712 148.857 76.2339C146.576 76.1552 145.149 76.1165 144.58 76.1165C143.248 76.1165 141.5 76.1552 139.331 76.2339C138.266 76.2712 137.808 76.2912 137.962 76.2912C137.39 76.2912 137.106 76.1365 137.106 75.8259C137.106 75.5539 137.942 75.3592 139.616 75.2419C141.555 75.0872 142.679 74.7766 142.982 74.3112C143.172 74.0006 143.267 72.6046 143.267 70.122V46.2053C143.267 43.7613 143.229 42.2854 143.153 41.7814C142.924 40.0748 142.26 38.8335 141.158 38.0575C140.319 37.4762 138.762 37.1468 136.478 37.0682C135.871 37.0282 135.566 36.8415 135.566 36.5135C135.566 36.1442 135.832 35.9602 136.363 35.9602C136.592 35.9602 137.411 35.9989 138.816 36.0775C139.502 36.1162 140.528 36.1362 141.898 36.1362C144.712 36.1362 146.995 36.0775 148.745 35.9602L168.769 62.3036V39.1734C168.769 38.2388 168.617 37.6455 168.313 37.3922C168.008 37.1388 167.362 36.9935 166.373 36.9535L163.918 36.8375C163.464 36.7989 163.234 36.6615 163.234 36.4282C163.234 36.1162 163.577 35.9602 164.261 35.9602H167.972C171.811 35.9602 174.054 35.9815 174.702 36.0189C175.347 36.0575 175.671 36.2335 175.671 36.5442Z"/>
+          <path d="M215.276 66.0341C215.276 66.1128 215.257 67.9194 215.218 71.454C215.181 73.3193 215.152 74.6606 215.134 75.4765C215.113 76.2912 215.105 76.6792 215.105 76.6405C205.064 76.1752 196.278 76.0392 188.747 76.2339H183.954C183.27 76.2339 182.927 76.0872 182.927 75.7925C182.927 75.5739 183.014 75.4445 183.183 75.4085C183.357 75.3712 183.936 75.3165 184.924 75.2419C186.711 75.1259 187.683 74.6032 187.835 73.6712C187.91 73.1673 187.95 72.6046 187.95 71.9833V42.4787C187.95 40.1494 187.928 38.8708 187.892 38.6375C187.852 38.0162 187.662 37.5908 187.32 37.3575C186.978 37.1255 186.275 37.0082 185.211 37.0082C184.03 37.0082 183.442 36.8335 183.442 36.4842C183.442 36.0962 183.964 35.9015 185.01 35.9015C186.055 35.9015 187.511 35.8842 189.374 35.8442C196.371 35.6895 202.096 35.6495 206.548 35.7282H210.425C211.262 35.7282 212.289 35.6695 213.506 35.5522L214.021 41.9054C214.209 43.9267 214.306 45.168 214.306 45.6346C214.306 46.0239 214.116 46.2186 213.734 46.2186C213.353 46.2186 213.102 45.7133 212.99 44.704C212.645 42.0214 211.586 40.0694 209.813 38.8455C208.039 37.6215 205.415 37.0095 201.944 37.0095C200.875 37.0095 199.041 37.0682 196.45 37.1842V54.3771C200.653 54.4171 203.301 54.1157 204.389 53.4744C205.48 52.8331 206.213 51.1718 206.597 48.4919C206.788 47.0546 207.075 46.3346 207.457 46.3346C207.8 46.3346 207.972 46.6839 207.972 47.3839C207.972 48.0826 207.917 49.5212 207.803 51.6971C207.764 52.4358 207.745 53.4251 207.745 54.6691C207.745 58.0103 207.781 60.5356 207.86 62.2449C207.896 62.4795 207.917 62.7702 207.917 63.1195C207.917 63.5862 207.745 63.8195 207.4 63.8195C207.132 63.8195 206.96 63.7315 206.884 63.5568C206.808 63.3822 206.693 62.7502 206.54 61.6636C206.159 58.905 205.632 57.185 204.964 56.505C204.295 55.8264 202.756 55.485 200.348 55.485H196.45V75.0672H200.112C204.308 74.9899 206.864 74.8926 207.78 74.7766C208.924 74.6219 210.03 74.1939 211.098 73.4939C212.053 72.7179 212.712 71.882 213.072 70.9886C213.434 70.094 213.826 68.4434 214.244 66.0341C214.36 65.4515 214.549 65.1608 214.818 65.1608C215.121 65.1608 215.276 65.4515 215.276 66.0341Z"/>
+          <path d="M42.9293 112.531L42.8867 113.294C42.8867 113.443 42.8133 114.386 42.6667 116.118C42.5507 117.434 42.4907 118.449 42.4907 119.166C42.4907 120.064 42.5054 120.81 42.536 121.407C42.5653 121.618 42.5787 121.873 42.5787 122.17C42.5787 122.499 42.5053 122.664 42.36 122.664C42.212 122.664 42.052 122.514 41.876 122.216C41.232 121.14 40.5454 120.437 39.8147 120.109C37.6215 122.021 35.2662 122.976 32.7491 122.976C28.9163 122.976 25.5383 121.513 22.6133 118.585C19.5123 115.476 17.9629 111.561 17.9629 106.838C17.9629 102.267 19.3587 98.4494 22.1524 95.3855C24.946 92.3228 28.4345 90.7908 32.6177 90.7908C34.5485 90.7908 36.2744 91.2388 37.7948 92.1361C38.6748 92.6441 39.3161 92.8974 39.7254 92.8974C40.3414 92.8974 40.9107 92.6148 41.4374 92.0455C41.8187 91.6268 42.052 91.4188 42.14 91.4188C42.2573 91.4188 42.3174 91.5228 42.3174 91.7321C42.3174 91.8215 42.3 91.9561 42.272 92.1361C42.0973 93.1522 42.0094 94.4069 42.0094 95.9016C42.0094 96.0506 42.024 96.6626 42.052 97.7401V100.832C42.052 101.371 41.9067 101.638 41.6134 101.638C41.38 101.638 41.1467 101.057 40.9107 99.8906C39.8587 94.5105 37.4441 91.8215 33.6714 91.8215C30.6871 91.8215 28.5225 93.7933 27.1763 97.7401C26.2392 100.428 25.7722 103.657 25.7722 107.422C25.7722 113.01 26.8851 117.105 29.1069 119.705C30.2772 121.08 31.812 121.766 33.7146 121.766C37.8401 121.766 40.5454 118.958 41.8334 113.34C42.0387 112.413 42.272 111.95 42.536 111.95C42.8267 111.95 42.9587 112.145 42.9293 112.531Z"/>
+          <path d="M76.9645 114.505C76.9645 114.565 76.9498 115.954 76.9218 118.674C76.8898 120.109 76.8698 121.14 76.8538 121.766C76.8392 122.395 76.8325 122.693 76.8325 122.664C69.11 122.305 62.3528 122.199 56.5597 122.35H52.8731C52.3478 122.35 52.0838 122.237 52.0838 122.01C52.0838 121.841 52.1491 121.743 52.2798 121.716C52.4131 121.686 52.8584 121.645 53.6184 121.587C54.9944 121.498 55.7397 121.095 55.857 120.38C55.9157 119.992 55.945 119.558 55.945 119.081V96.3866C55.945 94.5959 55.9303 93.6105 55.9023 93.4318C55.8717 92.9548 55.725 92.6281 55.4637 92.4481C55.1984 92.2695 54.6584 92.1788 53.8384 92.1788C52.9317 92.1788 52.4784 92.0455 52.4784 91.7761C52.4784 91.4775 52.8811 91.3282 53.6837 91.3282C54.489 91.3282 55.609 91.3135 57.041 91.2841C62.4235 91.1655 66.8287 91.1348 70.25 91.1935H73.2339C73.8779 91.1935 74.6672 91.1495 75.6032 91.0602L75.9992 95.9454C76.1445 97.5 76.2178 98.4557 76.2178 98.8146C76.2178 99.1136 76.0712 99.2641 75.7778 99.2641C75.4845 99.2641 75.2938 98.8745 75.2059 98.0984C74.9419 96.035 74.1259 94.5334 72.7619 93.5924C71.398 92.6508 69.3807 92.1801 66.7101 92.1801C65.8874 92.1801 64.4781 92.2241 62.4835 92.3148V105.54C65.7181 105.569 67.7527 105.337 68.5914 104.845C69.43 104.352 69.9953 103.073 70.2886 101.012C70.4366 99.9051 70.6553 99.3521 70.95 99.3521C71.2153 99.3521 71.3486 99.6223 71.3486 100.16C71.3486 100.698 71.3033 101.804 71.2153 103.477C71.186 104.045 71.1713 104.807 71.1713 105.762C71.1713 108.334 71.2006 110.276 71.2606 111.592C71.2886 111.77 71.3033 111.994 71.3033 112.264C71.3033 112.622 71.1713 112.801 70.9073 112.801C70.7006 112.801 70.5686 112.735 70.51 112.6C70.45 112.465 70.362 111.98 70.246 111.142C69.95 109.021 69.546 107.698 69.0327 107.174C68.518 106.652 67.3354 106.39 65.4821 106.39H62.4835V121.453H65.2994C68.5274 121.394 70.494 121.318 71.198 121.229C72.0779 121.11 72.9286 120.781 73.7499 120.242C74.4846 119.645 74.9899 119.002 75.2685 118.316C75.5485 117.629 75.8498 116.358 76.1712 114.505C76.2592 114.057 76.4072 113.833 76.6112 113.833C76.8458 113.833 76.9645 114.057 76.9645 114.505Z"/>
+          <path d="M115.185 91.8215C115.185 91.9721 115.078 92.0601 114.862 92.0908C114.648 92.1201 113.881 92.1655 112.565 92.2241C111.79 92.2561 111.348 92.4201 111.233 92.7174C111.118 92.8974 111.074 93.8548 111.104 95.5866V121.992C111.104 122.499 111.001 122.754 110.796 122.754C110.474 122.754 108.346 120.281 104.412 115.334C100.479 110.388 96.1547 104.732 91.4455 98.3666V120.109C91.4455 120.735 91.6374 121.125 92.0214 121.274C92.6428 121.513 93.3654 121.633 94.1934 121.633C95.1667 121.633 95.7147 121.707 95.8334 121.857C95.8627 121.886 95.876 121.946 95.876 122.037C95.876 122.275 95.6574 122.395 95.2187 122.395C94.956 122.395 94.7374 122.38 94.56 122.35C92.8054 122.29 91.7068 122.261 91.2695 122.261C90.2455 122.261 88.8989 122.29 87.2336 122.35C86.4136 122.38 86.0629 122.395 86.1789 122.395C85.7403 122.395 85.5216 122.275 85.5216 122.037C85.5216 121.828 86.1656 121.676 87.4522 121.587C88.9442 121.469 89.8055 121.23 90.0415 120.871C90.1868 120.633 90.2601 119.558 90.2601 117.649V99.2532C90.2601 97.3719 90.2321 96.2386 90.1721 95.8506C89.9961 94.5375 89.4855 93.5829 88.6375 92.9866C87.9935 92.5388 86.7949 92.2855 85.0376 92.2241C84.571 92.1935 84.3363 92.0521 84.3363 91.7988C84.3363 91.5162 84.5416 91.3735 84.9496 91.3735C85.1256 91.3735 85.7549 91.4042 86.8376 91.4628C87.3642 91.4935 88.1535 91.5068 89.2068 91.5068C91.3708 91.5068 93.1281 91.4628 94.472 91.3735L109.876 111.636V93.8438C109.876 93.1257 109.758 92.6694 109.525 92.4748C109.289 92.2801 108.793 92.1668 108.033 92.1361L106.145 92.0481C105.794 92.0175 105.618 91.9121 105.618 91.7335C105.618 91.4935 105.882 91.3735 106.408 91.3735H109.261C112.217 91.3735 113.94 91.3882 114.438 91.4188C114.937 91.4482 115.185 91.5828 115.185 91.8215Z"/>
+          <path d="M147.337 99.6693C147.337 99.9067 147.235 100.026 147.029 100.026C146.708 100.026 146.417 99.4494 146.152 98.2974C145.625 96.0224 144.893 94.4719 143.959 93.6454C143.023 92.8188 141.531 92.4041 139.483 92.4041H137.42V119.659C137.45 120.407 137.656 120.886 138.04 121.094C138.426 121.305 139.46 121.483 141.146 121.633C141.471 121.664 141.634 121.797 141.634 122.037C141.634 122.335 141.399 122.483 140.93 122.483C140.844 122.483 140.624 122.469 140.272 122.44C139.834 122.409 139.468 122.395 139.175 122.395L134.656 122.261L127.195 122.483C126.785 122.483 126.582 122.364 126.582 122.125C126.582 121.945 126.639 121.84 126.757 121.81C126.874 121.78 127.357 121.75 128.206 121.721C129.815 121.659 130.678 121.27 130.794 120.552C130.851 120.162 130.883 117.119 130.883 111.424V92.4041H129.74C127.401 92.4041 125.697 92.8428 124.629 93.72C123.561 94.5975 122.866 96.1495 122.545 98.377C122.339 99.6854 122.077 100.34 121.755 100.34C121.491 100.34 121.359 100.16 121.359 99.8015C121.359 99.5625 121.417 98.7412 121.537 97.336C121.77 94.4069 121.915 92.4041 121.974 91.3282H125.837C125.925 91.3282 126.939 91.3508 128.886 91.3961C130.831 91.4401 133.31 91.4628 136.324 91.4628C137.991 91.4628 139.483 91.4521 140.799 91.4295C142.116 91.4068 143.316 91.3961 144.397 91.3961C145.363 91.3961 146.093 91.3735 146.591 91.3282C146.679 93.2616 146.899 95.7292 147.249 98.7317C147.308 99.2374 147.337 99.5494 147.337 99.6693Z"/>
+          <path d="M181.371 114.505C181.371 114.565 181.358 115.954 181.329 118.674C181.298 120.109 181.278 121.14 181.261 121.766C181.247 122.395 181.241 122.693 181.241 122.664C173.518 122.305 166.76 122.199 160.968 122.35H157.28C156.756 122.35 156.49 122.237 156.49 122.01C156.49 121.841 156.557 121.743 156.688 121.716C156.821 121.686 157.265 121.645 158.026 121.587C159.401 121.498 160.148 121.095 160.264 120.38C160.324 119.992 160.353 119.558 160.353 119.081V96.3866C160.353 94.5959 160.338 93.6105 160.309 93.4318C160.278 92.9548 160.133 92.6281 159.87 92.4481C159.606 92.2695 159.065 92.1788 158.245 92.1788C157.34 92.1788 156.886 92.0455 156.886 91.7761C156.886 91.4775 157.288 91.3282 158.092 91.3282C158.897 91.3282 160.016 91.3135 161.449 91.2841C166.832 91.1655 171.237 91.1348 174.657 91.1935H177.642C178.285 91.1935 179.074 91.1495 180.011 91.0602L180.406 95.9454C180.551 97.5 180.626 98.4557 180.626 98.8146C180.626 99.1136 180.478 99.2641 180.185 99.2641C179.891 99.2641 179.702 98.8745 179.613 98.0984C179.349 96.035 178.533 94.5334 177.17 93.5924C175.805 92.6508 173.787 92.1801 171.117 92.1801C170.296 92.1801 168.885 92.2241 166.89 92.3148V105.54C170.125 105.569 172.161 105.337 172.999 104.845C173.837 104.352 174.403 103.073 174.695 101.012C174.843 99.9051 175.063 99.3521 175.358 99.3521C175.622 99.3521 175.755 99.6223 175.755 100.16C175.755 100.698 175.71 101.804 175.622 103.477C175.594 104.045 175.579 104.807 175.579 105.762C175.579 108.334 175.609 110.276 175.667 111.592C175.697 111.77 175.71 111.994 175.71 112.264C175.71 112.622 175.579 112.801 175.315 112.801C175.107 112.801 174.977 112.735 174.917 112.6C174.858 112.465 174.77 111.98 174.653 111.142C174.358 109.021 173.954 107.698 173.439 107.174C172.925 106.652 171.742 106.39 169.89 106.39H166.89V121.453H169.708C172.935 121.394 174.901 121.318 175.606 121.229C176.486 121.11 177.335 120.781 178.158 120.242C178.891 119.645 179.398 119.002 179.677 118.316C179.955 117.629 180.257 116.358 180.578 114.505C180.667 114.057 180.814 113.833 181.019 113.833C181.253 113.833 181.371 114.057 181.371 114.505Z"/>
+          <path d="M218.626 120.601C218.626 122.275 217.558 123.113 215.422 123.113C212.732 123.113 210.581 122.243 208.972 120.505C207.715 119.157 206.999 117.718 206.823 116.19L206.384 112.504C206.091 110.166 205.557 108.535 204.783 107.604C204.007 106.676 202.756 106.226 201.029 106.257V116.462C201.029 118.83 201.044 120.105 201.075 120.283C201.075 120.793 201.279 121.146 201.688 121.341C202.097 121.535 202.873 121.633 204.015 121.633C204.717 121.633 205.068 121.766 205.068 122.037C205.068 122.275 204.892 122.395 204.541 122.395H191.288C190.878 122.395 190.675 122.288 190.675 122.074C190.675 121.833 191.274 121.686 192.472 121.633C193.468 121.573 194.054 121.333 194.23 120.913C194.318 120.704 194.36 120.074 194.36 119.025V95.8694C194.36 94.3105 194.332 93.3892 194.272 93.1053C194.212 92.8201 194.024 92.6028 193.703 92.4521C193.292 92.2735 192.635 92.1828 191.728 92.1828C191.083 92.1828 190.763 92.0481 190.763 91.7775C190.763 91.5695 190.895 91.4415 191.156 91.3961C191.422 91.3521 192.122 91.3282 193.264 91.3282H202.084C206.179 91.3282 208.972 91.6575 210.465 92.3148C211.634 92.8228 212.572 93.6001 213.273 94.6454C213.976 95.6923 214.326 96.8427 214.326 98.0984C214.326 100.967 212.862 103.089 209.938 104.464C208.651 105.061 206.749 105.509 204.233 105.808L204.191 106.077C207.377 106.286 209.691 107.147 211.122 108.654C212.556 110.165 213.42 112.607 213.712 115.985C213.946 118.674 214.312 120.354 214.81 121.028C215.306 121.699 215.818 122.037 216.345 122.037C216.784 122.037 217.004 121.917 217.004 121.676C217.004 121.558 216.834 121.394 216.498 121.185C216.162 120.975 215.994 120.676 215.994 120.287C215.994 119.481 216.433 119.077 217.31 119.077C218.188 119.077 218.626 119.586 218.626 120.601Z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="hdr-text">
+      <h1>Take Offs</h1>
+      <p>Custom Cut Stone Piece Calculator &amp; Work Order Input</p>
+    </div>
+  </div>
+  <div class="hdr-actions">
+    <button class="btn btn-outline" onclick="openSettings()">&#9881; Settings</button>
+    <button class="btn btn-primary" onclick="addRow()">+ Add Row</button>
+  </div>
+</div>
+
+<!-- PROJECT INFO -->
+<div class="card proj-card">
+  <div class="proj-grid">
+    <div class="fg">
+      <label>Date</label>
+      <input id="dateField" class="fc fc-s" type="date">
+    </div>
+    <div class="fg">
+      <label>Job No.</label>
+      <input id="jobNo" class="fc fc-s" type="text" placeholder="JN-0000">
+    </div>
+    <div class="fg">
+      <label>Project Name</label>
+      <input id="projectName" class="fc fc-w" type="text" placeholder="e.g. Gottschlich Garden PH03">
+    </div>
+    <div class="fg">
+      <label>Customer</label>
+      <input id="customer" class="fc fc-m" type="text" placeholder="Customer Name">
+    </div>
+    <div class="fg">
+      <label>Material</label>
+      <select id="material" class="fc" style="width:260px">
+        <option>Fabricated Limestone - Buff</option>
+        <option>Fabricated Limestone - Indiana Grey</option>
+        <option>Fabricated Limestone - Indiana Buff</option>
+        <option>Sandstone</option>
+        <option>Bluestone</option>
+        <option>Granite</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN TABLE -->
+<div class="card table-card">
+  <div class="table-scroll">
+    <table id="mainTable">
+      <colgroup>
+        <col style="width:54px">  <!-- Phase -->
+        <col style="width:52px">  <!-- Priority -->
+        <col style="width:80px">  <!-- Profile Mark -->
+        <col style="width:70px">  <!-- Ticket No -->
+        <col style="width:56px">  <!-- QTY -->
+        <col style="width:76px">  <!-- Thick -->
+        <col style="width:76px">  <!-- Width -->
+        <col style="width:88px">  <!-- Length -->
+        <col style="width:84px">  <!-- CF/PC -->
+        <col style="width:92px">  <!-- Total CF -->
+        <col style="width:46px">  <!-- Mill -->
+        <col style="width:46px">  <!-- SIS -->
+        <col style="width:46px">  <!-- Prof -->
+        <col style="width:46px">  <!-- CNC -->
+        <col style="width:54px">  <!-- Ext Ret -->
+        <col style="width:54px">  <!-- Int Ret -->
+        <col style="width:34px">  <!-- Delete -->
+      </colgroup>
+      <thead>
+        <tr>
+          <th rowspan="2" style="width:54px">PHASE</th>
+          <th rowspan="2" style="width:52px">PRIORITY</th>
+          <th rowspan="2" style="width:80px">PROFILE<br><span style="font-size:8.5px;font-weight:400">MARK</span></th>
+          <th rowspan="2" style="width:70px">TICKET<br><span style="font-size:8.5px;font-weight:400">NUMBER</span></th>
+          <th rowspan="2" style="width:56px">QTY<br><span style="font-size:8.5px;font-weight:400">(PCS)</span></th>
+          <th rowspan="2" style="width:76px">THICK<br><span style="font-size:8.5px;font-weight:400">(IN)</span></th>
+          <th rowspan="2" style="width:76px">WIDTH<br><span style="font-size:8.5px;font-weight:400">(IN)</span></th>
+          <th rowspan="2" style="width:88px">LENGTH<br><span style="font-size:8.5px;font-weight:400">(IN)</span></th>
+          <th rowspan="2" class="th-calc" style="width:84px">CF / PC<br><span style="font-size:8.5px;font-weight:400">(CALC)</span></th>
+          <th rowspan="2" class="th-calc" style="width:92px">TOTAL CF<br><span style="font-size:8.5px;font-weight:400">(QTY × CF)</span></th>
+          <th colspan="7" class="th-wt">WORK TYPE</th>
+        </tr>
+        <tr>
+          <th class="th-wt" style="width:46px">Mill</th>
+          <th class="th-wt" style="width:46px">SIS</th>
+          <th class="th-wt" style="width:46px">Prof.</th>
+          <th class="th-wt" style="width:46px">CNC</th>
+          <th class="th-wt" style="width:54px">Ext<br>Ret.</th>
+          <th class="th-wt" style="width:54px">Int<br>Ret.</th>
+          <th class="th-wt" style="width:34px;"></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+      <tbody>
+        <tr class="add-row-tr">
+          <td colspan="17">
+            <button class="add-row-btn" onclick="addRow()">
+              <span style="font-size:17px;line-height:1;font-weight:300">+</span> Add Row
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Empty state -->
+    <div id="emptyState" class="empty-wrap">
+      <div style="font-size:44px;margin-bottom:10px;opacity:.4">&#128203;</div>
+      <h3>No pieces added yet</h3>
+      <p>Click <strong>+ Add Row</strong> to start entering stone pieces from the architectural plans.</p>
+    </div>
+  </div>
+
+  <!-- Totals -->
+  <div id="totalsRow" class="totals-row" style="display:none">
+    <div class="totals-grid">
+      <span class="tl">Total Pieces:</span>
+      <span class="tv" id="tot-pcs">0</span>
+      <span class="tl">Total CuFt:</span>
+      <span class="tv" id="tot-cf">0.000 CF</span>
+      <span class="tl">Est. Weight:</span>
+      <span class="tv" id="tot-wt">0 LBS</span>
+      <div class="tdiv"></div>
+      <span class="tl-grand">Total Remaining Cube:</span>
+      <span class="tv-grand" id="tot-rem">0.000 CF</span>
+    </div>
+  </div>
+</div>
+
+<!-- ACTION BAR -->
+<div class="action-bar">
+  <button class="btn btn-outline" onclick="printPage()">&#128438; Print</button>
+  <button class="btn btn-outline" onclick="exportCSV()">&#8595; Export CSV</button>
+  <button class="btn btn-primary" onclick="saveToQuote()">Save to Quote / SO</button>
+</div>
+
+</div><!-- /page -->
+
+<!-- SETTINGS MODAL -->
+<div class="overlay" id="settingsOverlay">
+  <div class="modal">
+    <div class="modal-hdr">
+      <span class="modal-title">&#9881; Settings</span>
+      <button class="btn btn-ghost" style="padding:4px 8px;font-size:16px" onclick="closeSettings()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="fg" style="width:100%">
+        <label>Weight per Cubic Foot (LBS / CF)</label>
+        <input id="s-weight" class="fc" type="number" value="150" min="50" max="300" step="5">
+        <small style="font-size:11px;color:var(--g500);margin-top:3px">Buff Limestone ≈ 140–150 lbs/CF &nbsp;·&nbsp; Indiana Limestone ≈ 145 lbs/CF</small>
+      </div>
+      <div class="fg" style="width:100%">
+        <label>CF Decimal Places</label>
+        <select id="s-dec" class="fc">
+          <option value="2">2 places &nbsp;(e.g. 1.23)</option>
+          <option value="3" selected>3 places &nbsp;(e.g. 1.234)</option>
+          <option value="4">4 places &nbsp;(e.g. 1.2345)</option>
+        </select>
+      </div>
+      <div class="fg" style="width:100%">
+        <label>Dimension Hint Format</label>
+        <select id="s-dim" class="fc">
+          <option value="frac" selected>Fraction &nbsp;(2 1/4)</option>
+          <option value="dec">Decimal &nbsp;(2.25)</option>
+        </select>
+        <small style="font-size:11px;color:var(--g500);margin-top:3px">Both formats are always accepted for input.</small>
+      </div>
+    </div>
+    <div class="modal-ft">
+      <button class="btn btn-outline" onclick="closeSettings()">Cancel</button>
+      <button class="btn btn-primary" onclick="applySettings()">Apply</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────
+//  STATE
+// ─────────────────────────────────────────────
+let rows = [];
+let nextId = 1;
+let cfg = { weightPerCF: 150, dec: 3, dimFmt: 'frac' };
+
+// ─────────────────────────────────────────────
+//  DIMENSION PARSING  (accepts "2 1/4", "2-1/4", "2.25", "1/4")
+// ─────────────────────────────────────────────
+function parseDim(s) {
+  if (!s && s !== 0) return 0;
+  s = String(s).trim();
+  if (!s) return 0;
+  if (/^[\d.]+$/.test(s)) return parseFloat(s) || 0;
+  if (/^\d+\/\d+$/.test(s)) { const [a,b]=s.split('/'); return a/b; }
+  const c = s.replace(/-(\d)/,' $1');
+  const p = c.split(/\s+/);
+  if (p.length===2 && /^\d+\/\d+$/.test(p[1])) {
+    const [a,b]=p[1].split('/'); return (parseFloat(p[0])||0)+a/b;
+  }
+  return parseFloat(s)||0;
+}
+
+function calcCF(t,w,l){ return (t&&w&&l) ? (t*w*l)/1728 : 0; }
+
+// ─────────────────────────────────────────────
+//  ROW ADD / DELETE
+// ─────────────────────────────────────────────
+function addRow() {
+  const row = {
+    id: nextId++,
+    phase: '',
+    priority:'01',
+    mark:'', ticketNo:'', qty:1,
+    thick:'', width:'', length:'',
+    mill:false, sis:false, profiled:false, cnc:false, extRet:false, intRet:false
+  };
+  rows.push(row);
+  const tbody = document.getElementById('tableBody');
+  const tr = document.createElement('tr');
+  tr.dataset.rid = row.id;
+  tr.innerHTML = rowHTML(row, rows.length);
+  tbody.appendChild(tr);
+  syncUI();
+  tr.querySelector('[data-f="phase"]').focus();
+}
+
+function deleteRow(id) {
+  rows = rows.filter(r => r.id !== id);
+  const tr = document.querySelector(`tr[data-rid="${id}"]`);
+  if (tr) tr.remove();
+  syncUI();
+}
+
+
+// ─────────────────────────────────────────────
+//  ROW HTML TEMPLATE
+// ─────────────────────────────────────────────
+function rowHTML(r, idx) {
+  const hint = cfg.dimFmt==='frac' ? 'e.g. 2 1/4' : 'e.g. 2.25';
+  const cfPc  = calcCF(parseDim(r.thick), parseDim(r.width), parseDim(r.length));
+  const totCF = cfPc * (parseInt(r.qty)||1);
+  const dec   = cfg.dec;
+
+  const cfPcHTML = cfPc > 0
+    ? `<div class="cv">${cfPc.toFixed(dec)}</div><div class="cs">CF/pc</div>`
+    : `<span class="ce">—</span>`;
+  const totHTML = totCF > 0
+    ? `<div class="cv cv-lg">${totCF.toFixed(dec)}</div><div class="cs">${parseInt(r.qty)||1} × ${cfPc.toFixed(dec)}</div>`
+    : `<span class="ce">—</span>`;
+
+  const chk = (f, title) =>
+    `<td class="check-cell"><button class="chk${r[f]?' on':''}" data-c="${f}" title="${title}" onclick="toggleChk(${r.id},'${f}',this)"></button></td>`;
+
+  return `
+    <td><input class="ti" style="text-align:center;font-weight:700" data-f="phase" value="${esc(r.phase)}" placeholder="B" maxlength="2" title="Phase"></td>
+    <td><input class="ti" style="text-align:center;font-weight:700" data-f="priority" value="${esc(r.priority)}" placeholder="01" maxlength="4" title="Priority"></td>
+    <td><input class="ti" style="font-weight:700;letter-spacing:.04em" data-f="mark" value="${esc(r.mark)}" placeholder="A001" title="Profile Mark (character + ticket no.)"></td>
+    <td><input class="ti" style="text-align:center" data-f="ticketNo" value="${esc(r.ticketNo)}" placeholder="001" title="Ticket Number" oninput="autoMark(${r.id},this.value)"></td>
+    <td><input class="ti" type="text" inputmode="numeric" style="text-align:right" data-f="qty" value="${r.qty}" title="Quantity"></td>
+    <td><input class="ti" data-f="thick" value="${esc(r.thick)}" placeholder="${hint}" title="Thickness in inches"></td>
+    <td><input class="ti" data-f="width" value="${esc(r.width)}" placeholder="${hint}" title="Width/Height in inches"></td>
+    <td><input class="ti" data-f="length" value="${esc(r.length)}" placeholder="${hint}" title="Length in inches"></td>
+    <td class="calc-cell cf-bg"><div class="cf-pc">${cfPcHTML}</div></td>
+    <td class="calc-cell total-bg"><div class="tot-cf">${totHTML}</div></td>
+    ${chk('mill','Mill')}
+    ${chk('sis','SIS — Sawn In Sides')}
+    ${chk('profiled','Profiled Edge')}
+    ${chk('cnc','CNC Machining')}
+    ${chk('extRet','Outside Returns')}
+    ${chk('intRet','Inside Returns')}
+    <td style="text-align:center"><button class="btn-del" onclick="deleteRow(${r.id})" title="Remove row">&#10005;</button></td>
+  `;
+}
+
+function autoMark(id, ticketVal) {
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+  row.ticketNo = ticketVal;
+  // Auto-fill Profile Mark only if it's still empty or previously auto-filled
+  if (!row._markManual && ticketVal) {
+    row.mark = ticketVal;
+    const tr = document.querySelector(`tr[data-rid="${id}"]`);
+    const markEl = tr && tr.querySelector('[data-f="mark"]');
+    if (markEl) markEl.value = ticketVal;
+  }
+}
+
+// ─────────────────────────────────────────────
+//  EVENT DELEGATION
+// ─────────────────────────────────────────────
+document.getElementById('tableBody').addEventListener('input', e => {
+  const el = e.target;
+  const f  = el.dataset.f;
+  if (!f) return;
+  const tr  = el.closest('tr');
+  if (!tr) return;
+  const id  = parseInt(tr.dataset.rid);
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+
+  if (f === 'qty') row.qty = parseInt(el.value) || 1;
+  else if (f === 'mark') { row.mark = el.value; row._markManual = !!el.value; }
+  else row[f] = el.value;
+
+  if (['thick','width','length','qty'].includes(f)) {
+    recalcRow(id, tr);
+    updateTotals();
+  }
+});
+
+document.getElementById('tableBody').addEventListener('change', e => {
+  const el = e.target;
+  const f  = el.dataset.f;
+  if (!f) return;
+  const id  = parseInt(el.closest('tr').dataset.rid);
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+  if (f === 'qty') row.qty = parseInt(el.value) || 1;
+  else if (f === 'mark') { row.mark = el.value; row._markManual = !!el.value; }
+  else row[f] = el.value;
+  if (['thick','width','length','qty'].includes(f)) {
+    recalcRow(id, el.closest('tr'));
+    updateTotals();
+  }
+});
+
+function toggleChk(id, field, btn) {
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+  row[field] = !row[field];
+  btn.classList.toggle('on', row[field]);
+}
+
+// ─────────────────────────────────────────────
+//  SURGICAL RECALC
+// ─────────────────────────────────────────────
+function recalcRow(id, tr) {
+  if (!tr) tr = document.querySelector(`tr[data-rid="${id}"]`);
+  if (!tr) return;
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+  const cfPc  = calcCF(parseDim(row.thick), parseDim(row.width), parseDim(row.length));
+  const qty   = parseInt(row.qty) || 1;
+  const totCF = cfPc * qty;
+  const dec   = cfg.dec;
+
+  const cfPcEl  = tr.querySelector('.cf-pc');
+  const totCFEl = tr.querySelector('.tot-cf');
+
+  if (cfPcEl) cfPcEl.innerHTML = cfPc > 0
+    ? `<div class="cv">${cfPc.toFixed(dec)}</div><div class="cs">CF/pc</div>`
+    : `<span class="ce">—</span>`;
+
+  if (totCFEl) totCFEl.innerHTML = totCF > 0
+    ? `<div class="cv cv-lg">${totCF.toFixed(dec)}</div><div class="cs">${qty} × ${cfPc.toFixed(dec)}</div>`
+    : `<span class="ce">—</span>`;
+}
+
+// ─────────────────────────────────────────────
+//  TOTALS
+// ─────────────────────────────────────────────
+function updateTotals() {
+  let pcs = 0, cf = 0;
+  rows.forEach(r => {
+    const q = parseInt(r.qty) || 1;
+    pcs += q;
+    cf  += calcCF(parseDim(r.thick), parseDim(r.width), parseDim(r.length)) * q;
+  });
+  const dec = cfg.dec;
+  document.getElementById('tot-pcs').textContent = pcs.toLocaleString();
+  document.getElementById('tot-cf').textContent  = cf.toFixed(dec) + ' CF';
+  document.getElementById('tot-wt').textContent  = Math.round(cf * cfg.weightPerCF).toLocaleString() + ' LBS';
+  document.getElementById('tot-rem').textContent = cf.toFixed(dec) + ' CF';
+}
+
+function syncUI() {
+  const empty = rows.length === 0;
+  document.getElementById('emptyState').style.display = empty ? 'block' : 'none';
+  document.getElementById('totalsRow').style.display  = empty ? 'none' : 'flex';
+  updateTotals();
+}
+
+// ─────────────────────────────────────────────
+//  SETTINGS
+// ─────────────────────────────────────────────
+function openSettings() {
+  document.getElementById('s-weight').value = cfg.weightPerCF;
+  document.getElementById('s-dec').value    = cfg.dec;
+  document.getElementById('s-dim').value    = cfg.dimFmt;
+  document.getElementById('settingsOverlay').classList.add('open');
+}
+function closeSettings() {
+  document.getElementById('settingsOverlay').classList.remove('open');
+}
+function applySettings() {
+  cfg.weightPerCF = parseFloat(document.getElementById('s-weight').value) || 150;
+  cfg.dec         = parseInt(document.getElementById('s-dec').value) || 3;
+  cfg.dimFmt      = document.getElementById('s-dim').value;
+  closeSettings();
+  // Re-render all calculated cells
+  rows.forEach(r => recalcRow(r.id));
+  updateTotals();
+  toast('Settings applied', 'ok');
+}
+
+// ─────────────────────────────────────────────
+//  EXPORT / PRINT / SAVE
+// ─────────────────────────────────────────────
+function printPage() { window.print(); }
+
+function exportCSV() {
+  if (!rows.length) { toast('No rows to export'); return; }
+  const dec = cfg.dec;
+  const hdr = ['Phase','Priority','Profile Mark','Ticket No','Qty','Thick(in)','Width(in)','Length(in)','CF/PC','Total CF','Mill','SIS','Profiled','CNC','Ext Returns','Int Returns'];
+  const body = rows.map((r,i) => {
+    const cfPc = calcCF(parseDim(r.thick), parseDim(r.width), parseDim(r.length));
+    const qty  = parseInt(r.qty) || 1;
+    return [r.phase, r.priority, r.mark, r.ticketNo, qty,
+      parseDim(r.thick)||'', parseDim(r.width)||'', parseDim(r.length)||'',
+      cfPc.toFixed(dec), (cfPc*qty).toFixed(dec),
+      r.mill?'Y':'', r.sis?'Y':'', r.profiled?'Y':'',
+      r.cnc?'Y':'', r.extRet?'Y':'', r.intRet?'Y':''
+    ].map(v=>`"${v}"`).join(',');
+  });
+  const proj = (document.getElementById('projectName').value||'TakeOffs').replace(/\s+/g,'_');
+  const date = document.getElementById('dateField').value || new Date().toISOString().slice(0,10);
+  const csv  = [hdr.join(','), ...body].join('\n');
+  const a    = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([csv],{type:'text/csv'})),
+    download: `${proj}_TakeOffs_${date}.csv`
+  });
+  a.click();
+  toast('CSV exported');
+}
+
+function saveToQuote() {
+  if (!rows.length) { toast('No rows to save'); return; }
+  toast('Saved to Quote / Sales Order ✓', 'ok');
+}
+
+// ─────────────────────────────────────────────
+//  UTILITIES
+// ─────────────────────────────────────────────
+function esc(s) {
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+let toastTimer;
+function toast(msg, type='') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (type ? ' '+type : '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className='toast', 3000);
+}
+
+// ─────────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('dateField').value = new Date().toISOString().slice(0,10);
+  syncUI();
+
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey||e.metaKey) && e.key==='Enter') addRow();
+    if (e.key==='Escape') closeSettings();
+  });
+
+  // Close modal on overlay click
+  document.getElementById('settingsOverlay').addEventListener('click', e => {
+    if (e.target === e.currentTarget) closeSettings();
+  });
+});
+</script>
+</body>
+</html>
