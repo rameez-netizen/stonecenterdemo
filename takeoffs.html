@@ -15,7 +15,7 @@
   --radius:8px;--shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
 }
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--g50);color:var(--g900);font-size:14px;line-height:1.5}
-.page{max-width:1640px;margin:0 auto;padding:20px 24px}
+.page{max-width:1920px;margin:0 auto;padding:20px 24px}
 
 /* ── HEADER ── */
 .page-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
@@ -56,11 +56,14 @@ table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
 thead th{padding:9px 7px;text-align:center;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--g500);background:var(--g50);border-bottom:2px solid var(--g200);white-space:nowrap}
 thead th.th-calc{background:var(--blue-bg);color:var(--blue-hdr)}
 thead th.th-wt{background:var(--blue-hdr-bg);color:var(--blue-hdr);border-bottom:2px solid #BAE6FD}
+thead th.th-price{background:#F0FDF4;color:#15803D;border-bottom:2px solid #BBF7D0}
 thead th:first-child{width:38px}
 
 /* ── TBODY ── */
 tbody tr{border-bottom:1px solid var(--g100);transition:background .1s}
 tbody tr:hover{background:#FAFAFA}
+tbody tr.row-error{background:#FEF2F2 !important}
+tbody tr.row-error:hover{background:#FEE2E2 !important}
 tbody tr:last-child{border-bottom:none}
 tbody td{padding:5px 5px;vertical-align:middle}
 
@@ -75,16 +78,21 @@ select.ti{cursor:pointer}
 .calc-cell{text-align:center;padding:5px 6px}
 .calc-cell.cf-bg{background:var(--g50)}
 .calc-cell.total-bg{background:var(--blue-bg)}
+.calc-cell.price-bg{background:#F0FDF4}
 .cv{font-weight:700;color:var(--primary);font-size:13px}
 .cv-lg{font-size:14px}
+.cv-price{font-weight:700;color:#15803D;font-size:13px}
 .cs{font-size:9.5px;color:var(--g400);margin-top:1px}
+.cs-edge{font-size:9px;color:#D97706;font-style:italic}
 .ce{color:var(--g300);font-size:11px}
+.ti.auto-price{color:#15803D;background:rgba(21,128,61,.05)}
 
 /* ── CHECKBOX TOGGLES ── */
 .check-cell{text-align:center;width:46px}
 .chk{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:4px;border:1.5px solid var(--g300);background:#fff;cursor:pointer;transition:all .15s;font-size:0;color:transparent}
 .chk:hover{border-color:var(--primary);background:var(--primary-light)}
 .chk.on{background:var(--primary);border-color:var(--primary);font-size:13px;color:#fff;font-weight:700}
+.chk.edge-on{background:#D97706;border-color:#D97706;font-size:13px;color:#fff;font-weight:700}
 .chk::after{content:'✓'}
 
 /* ── ADD ROW BTN ── */
@@ -106,6 +114,8 @@ select.ti{cursor:pointer}
 .tdiv{grid-column:1/-1;height:1px;background:var(--g200);margin:5px 0}
 .tl-grand{font-size:15px;font-weight:700;color:var(--g900);text-align:right}
 .tv-grand{font-size:15px;font-weight:700;color:var(--primary);text-align:right}
+.tl-price{font-size:14px;font-weight:700;color:#15803D;text-align:right}
+.tv-price{font-size:14px;font-weight:700;color:#15803D;text-align:right}
 
 /* ── ACTION BAR ── */
 .action-bar{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
@@ -206,6 +216,7 @@ select.ti{cursor:pointer}
       <colgroup>
         <col style="width:54px">  <!-- Phase -->
         <col style="width:52px">  <!-- Priority -->
+        <col style="width:96px">  <!-- Category -->
         <col style="width:80px">  <!-- Profile Mark -->
         <col style="width:70px">  <!-- Ticket No -->
         <col style="width:56px">  <!-- QTY -->
@@ -213,19 +224,24 @@ select.ti{cursor:pointer}
         <col style="width:76px">  <!-- Width -->
         <col style="width:88px">  <!-- Length -->
         <col style="width:84px">  <!-- CF/PC -->
-        <col style="width:92px">  <!-- Total CF -->
+        <col style="width:96px">  <!-- Total CF -->
+        <col style="width:50px">  <!-- Edge -->
         <col style="width:46px">  <!-- Mill -->
         <col style="width:46px">  <!-- SIS -->
         <col style="width:46px">  <!-- Prof -->
         <col style="width:46px">  <!-- CNC -->
         <col style="width:54px">  <!-- Ext Ret -->
         <col style="width:54px">  <!-- Int Ret -->
+        <col style="width:90px">  <!-- Finish Type -->
+        <col style="width:82px">  <!-- Unit Price -->
+        <col style="width:96px">  <!-- Line Total -->
         <col style="width:34px">  <!-- Delete -->
       </colgroup>
       <thead>
         <tr>
           <th rowspan="2" style="width:54px">PHASE</th>
           <th rowspan="2" style="width:52px">PRIORITY</th>
+          <th rowspan="2" style="width:96px">CATEGORY</th>
           <th rowspan="2" style="width:80px">PROFILE<br><span style="font-size:8.5px;font-weight:400">MARK</span></th>
           <th rowspan="2" style="width:70px">TICKET<br><span style="font-size:8.5px;font-weight:400">NUMBER</span></th>
           <th rowspan="2" style="width:56px">QTY<br><span style="font-size:8.5px;font-weight:400">(PCS)</span></th>
@@ -233,23 +249,28 @@ select.ti{cursor:pointer}
           <th rowspan="2" style="width:76px">WIDTH<br><span style="font-size:8.5px;font-weight:400">(IN)</span></th>
           <th rowspan="2" style="width:88px">LENGTH<br><span style="font-size:8.5px;font-weight:400">(IN)</span></th>
           <th rowspan="2" class="th-calc" style="width:84px">CF / PC<br><span style="font-size:8.5px;font-weight:400">(CALC)</span></th>
-          <th rowspan="2" class="th-calc" style="width:92px">TOTAL CF<br><span style="font-size:8.5px;font-weight:400">(QTY × CF)</span></th>
+          <th rowspan="2" class="th-calc" style="width:96px">TOTAL CF<br><span style="font-size:8.5px;font-weight:400">(QTY × CF)</span></th>
           <th colspan="7" class="th-wt">WORK TYPE</th>
+          <th colspan="3" class="th-price">PRICING</th>
+          <th rowspan="2" style="width:34px"></th>
         </tr>
         <tr>
+          <th class="th-wt" style="width:50px">Edge<br><span style="font-size:8px;font-weight:400;color:#D97706">+CF</span></th>
           <th class="th-wt" style="width:46px">Mill</th>
           <th class="th-wt" style="width:46px">SIS</th>
           <th class="th-wt" style="width:46px">Prof.</th>
           <th class="th-wt" style="width:46px">CNC</th>
           <th class="th-wt" style="width:54px">Ext<br>Ret.</th>
           <th class="th-wt" style="width:54px">Int<br>Ret.</th>
-          <th class="th-wt" style="width:34px;"></th>
+          <th class="th-price" style="width:90px">Finish<br><span style="font-size:8px;font-weight:400">Profile</span></th>
+          <th class="th-price" style="width:82px">Unit<br><span style="font-size:8px;font-weight:400">Price</span></th>
+          <th class="th-price" style="width:96px">Line Total</th>
         </tr>
       </thead>
       <tbody id="tableBody"></tbody>
       <tbody>
         <tr class="add-row-tr">
-          <td colspan="17">
+          <td colspan="22">
             <button class="add-row-btn" onclick="addRow()">
               <span style="font-size:17px;line-height:1;font-weight:300">+</span> Add Row
             </button>
@@ -278,14 +299,17 @@ select.ti{cursor:pointer}
       <div class="tdiv"></div>
       <span class="tl-grand">Total Remaining Cube:</span>
       <span class="tv-grand" id="tot-rem">0.000 CF</span>
+      <div id="subtotalDivider" class="tdiv" style="display:none"></div>
+      <span class="tl-price" id="subtotalLabel" style="display:none">Quote Subtotal:</span>
+      <span class="tv-price" id="tot-subtotal" style="display:none">$0.00</span>
     </div>
   </div>
 </div>
 
 <!-- ACTION BAR -->
 <div class="action-bar">
-  <button class="btn btn-outline" onclick="printPage()">&#128438; Print</button>
-  <button class="btn btn-outline" onclick="exportCSV()">&#8595; Export CSV</button>
+  <!--<button class="btn btn-outline" onclick="printPage()">&#128438; Print</button>
+  <button class="btn btn-outline" onclick="exportCSV()">&#8595; Export CSV</button>-->
   <button class="btn btn-primary" onclick="saveToQuote()">Save to Quote / SO</button>
 </div>
 
@@ -320,6 +344,11 @@ select.ti{cursor:pointer}
         </select>
         <small style="font-size:11px;color:var(--g500);margin-top:3px">Both formats are always accepted for input.</small>
       </div>
+      <div class="fg" style="width:100%">
+        <label>Edge Bite Depth (inches)</label>
+        <input id="s-edge" class="fc" type="number" value="1" min="0.25" max="6" step="0.25">
+        <small style="font-size:11px;color:var(--g500);margin-top:3px">Depth of edge profile cut used in edge CF calculation &nbsp;·&nbsp; Default: 1 in</small>
+      </div>
     </div>
     <div class="modal-ft">
       <button class="btn btn-outline" onclick="closeSettings()">Cancel</button>
@@ -336,7 +365,7 @@ select.ti{cursor:pointer}
 // ─────────────────────────────────────────────
 let rows = [];
 let nextId = 1;
-let cfg = { weightPerCF: 150, dec: 3, dimFmt: 'frac' };
+let cfg = { weightPerCF: 150, dec: 3, dimFmt: 'frac', edgeBite: 1 };
 
 // ─────────────────────────────────────────────
 //  DIMENSION PARSING  (accepts "2 1/4", "2-1/4", "2.25", "1/4")
@@ -356,6 +385,147 @@ function parseDim(s) {
 }
 
 function calcCF(t,w,l){ return (t&&w&&l) ? (t*w*l)/1728 : 0; }
+function calcEdgeCF(t,w,l){ return (t&&w&&l) ? (2*(w+l)*t*cfg.edgeBite)/1728 : 0; }
+
+// ─────────────────────────────────────────────
+//  CUBE AVERAGE PRICING LOOKUP
+//  Source: Stone Center Limestone Pricing Summer/Fall 2025
+//  CUBE_AVG[thick_tier][bed_depth] = [sqCut, rf1l, bnbv1l, slope1, saddleback]
+// ─────────────────────────────────────────────
+const CUBE_AVG = {
+  2.25: {
+     4:[365.12,461.12,525.12,525.12,653.12],  5:[345.98,422.78,473.98,473.98,576.38],
+     6:[315.63,379.63,422.29,422.29,507.63],  8:[282.08,330.08,362.08,362.08,426.08],
+    10:[242.69,281.09,306.69,306.69,357.89], 12:[228.05,260.05,281.39,281.39,324.05],
+    14:[216.78,244.21,262.49,262.49,299.06], 16:[212.00,236.00,252.00,252.00,284.00],
+    18:[212.00,233.33,247.56,247.56,276.00], 20:[212.00,231.20,244.00,244.00,269.60],
+    22:[212.00,229.45,241.09,241.09,264.36], 24:[212.00,228.00,238.67,238.67,260.00]
+  },
+  3: {
+     4:[315.60,387.60,435.60,435.60,531.60],  5:[293.28,350.88,389.28,389.28,466.08],
+     6:[270.80,318.80,350.80,350.80,414.80],  8:[241.44,277.44,301.44,301.44,349.44],
+    10:[212.35,241.15,260.35,260.35,298.75], 12:[212.00,236.00,252.00,252.00,284.00],
+    14:[212.00,232.57,246.29,246.29,273.71], 16:[212.00,230.00,242.00,242.00,266.00],
+    18:[212.00,228.00,238.67,238.67,260.00], 20:[212.00,226.40,236.00,236.00,255.20],
+    22:[212.00,225.09,233.82,233.82,251.27], 24:[212.00,224.00,232.00,232.00,248.00]
+  },
+  4: {
+     4:[264.69,318.69,354.69,354.69,426.69],  5:[251.50,294.70,323.50,323.50,381.10],
+     6:[241.98,277.98,301.98,301.98,349.98],  8:[212.00,239.00,257.00,257.00,293.00],
+    10:[212.00,233.60,248.00,248.00,276.80], 12:[212.00,230.00,242.00,242.00,266.00],
+    14:[212.00,227.43,237.71,237.71,258.29], 16:[212.00,225.50,234.50,234.50,252.50],
+    18:[212.00,224.00,232.00,232.00,248.00], 20:[212.00,222.80,230.00,230.00,244.40],
+    22:[212.00,221.82,228.36,228.36,241.45], 24:[212.00,221.00,227.00,227.00,239.00]
+  }
+};
+const FINISH_IDX  = {sqCut:0, rf1l:1, bnbv1l:2, slope1:3, saddleback:4};
+const THICK_TIERS = [2.25, 3, 4];
+
+// Edge finish rates ($/LF) — matches SPS EDGE_RATES.
+// "1L" names mean 1 long edge → edge LF per piece = Length / 12
+const EDGE_RATES_LF = { sqCut:0, rf1l:6, bnbv1l:10, slope1:10, saddleback:18 };
+
+// ── PIER CAPS — pricing per Each ─────────────────────────────────────────────
+const PIER_CAPS_PRICES = {
+  2.25: {
+    '16x16':[106.73,130.33,221.33], '20x20':[135.94,166.28,264.02],
+    '24x24':[200.42,242.61,402.16], '30x30':[234.81,279.75,410.08],
+    '32x32':[289.86,337.05,470.75], '36x36':[357.75,419.31,568.49]
+  },
+  3: {
+    '16x16':[121.34,144.93,238.18], '20x20':[157.29,187.62,289.86],
+    '24x24':[248.81,278.22,443.04], '30x30':[331.25,328.06,478.61],
+    '32x32':[376.89,379.74,512.32], '36x36':[477.00,501.00,599.95]
+  },
+  4: {
+    '16x16':[143.81,167.40,257.28], '20x20':[198.86,229.19,321.32],
+    '24x24':[282.67,335.59,424.68], '30x30':[441.67,504.23,552.76],
+    '32x32':[502.52,552.30,581.97], '36x36':[636.00,672.00,705.56]
+  }
+};
+const PIER_CAP_FINISH_IDX = { sqCut:0, rockFace:1, pyramid:2 };
+const PIER_CAP_SIZES = [16, 20, 24, 30, 32, 36];
+
+// ── STEPS / MANTELS — pricing per LF ─────────────────────────────────────────
+const STEPS_PRICES = {
+  '6': {
+    8:[103.14,118.14], 10:[113.98,128.98], 12:[126.54,141.54],
+    14:[138.67,153.67], 16:[150.81,165.81], 20:[176.67,191.67], 24:[212.00,227.00]
+  },
+  '7-8': {
+    8:[118.47,133.47], 10:[133.57,148.57], 12:[149.55,164.55],
+    14:[165.94,180.94], 16:[188.44,203.44], 20:[235.56,250.56], 24:[282.67,297.67]
+  }
+};
+const STEPS_FINISH_IDX = { sqCut:0, rockFace:1 };
+
+// ── 1.5" MATERIAL — pricing per LF ───────────────────────────────────────────
+const MATERIAL_15_PRICES = {
+  4:25.60, 5:28.99, 6:32.47, 8:39.53, 10:46.11, 12:52.53,
+  14:58.94, 16:66.83, 18:73.25, 20:80.78, 22:87.19, 24:95.77
+};
+
+// ── Finish options by category ────────────────────────────────────────────────
+const CATEGORY_FINISHES = {
+  bands:      [['sqCut','Sq. Cut'],['rf1l','RF 1L'],['bnbv1l','BN/BV 1L'],['slope1','1 Slope'],['saddleback','Saddleback'],['custom','Custom']],
+  piercaps:   [['sqCut','Sq. Cut'],['rockFace','Rock Face'],['pyramid','Pyramid'],['custom','Custom']],
+  steps:      [['sqCut','Sq. Cut'],['rockFace','Rock Face'],['custom','Custom']],
+  material15: [['sqCut','No Edge'],['rf1l','RF 1L'],['bnbv1l','BN/BV 1L'],['slope1','1 Slope'],['saddleback','Saddleback']]
+};
+
+function finishOptions(category, selected) {
+  const list = CATEGORY_FINISHES[category] || CATEGORY_FINISHES.bands;
+  return `<option value="">— finish —</option>` +
+    list.map(([v,l]) => `<option value="${v}"${selected===v?' selected':''}>${l}</option>`).join('');
+}
+
+// ── Category-specific lookup helpers ─────────────────────────────────────────
+function lookupPierCap(thick, width, length, finishKey) {
+  const fidx = PIER_CAP_FINISH_IDX[finishKey];
+  if (fidx === undefined || !thick) return null;
+  const size = Math.max(width || 0, length || 0);
+  if (!size) return null;
+  const t  = THICK_TIERS.find(tier => tier >= thick) || THICK_TIERS[THICK_TIERS.length-1];
+  const tier = PIER_CAPS_PRICES[t];
+  const sz = PIER_CAP_SIZES.find(s => s >= size) || PIER_CAP_SIZES[PIER_CAP_SIZES.length-1];
+  const prices = tier[`${sz}x${sz}`];
+  if (!prices) return null;
+  const mat = (document.getElementById('material')?.value||'').toLowerCase();
+  const gf  = (mat.includes('grey')||mat.includes('gray')) ? 0.9 : 1;
+  return +(prices[fidx] * gf).toFixed(2);
+}
+
+function lookupSteps(thick, width, finishKey) {
+  const fidx = STEPS_FINISH_IDX[finishKey];
+  if (fidx === undefined || !thick || !width) return null;
+  const htKey = thick <= 6 ? '6' : '7-8';
+  const tier  = STEPS_PRICES[htKey];
+  const wKeys = Object.keys(tier).map(Number).sort((a,b)=>a-b);
+  const wk    = wKeys.find(w => w >= width) || wKeys[wKeys.length-1];
+  const mat   = (document.getElementById('material')?.value||'').toLowerCase();
+  const gf    = (mat.includes('grey')||mat.includes('gray')) ? 0.9 : 1;
+  return +(tier[wk][fidx] * gf).toFixed(2);
+}
+
+function lookupMaterial15(width) {
+  if (!width) return null;
+  const depths = Object.keys(MATERIAL_15_PRICES).map(Number).sort((a,b)=>a-b);
+  const dk = depths.find(d => d >= width) || depths[depths.length-1];
+  return MATERIAL_15_PRICES[dk] || null;
+}
+
+function lookupCubeAvg(thick, width, finishKey) {
+  const fidx = FINISH_IDX[finishKey];
+  if (fidx === undefined || !thick || !width) return null;
+  const t  = THICK_TIERS.find(tier => tier >= thick) || THICK_TIERS[THICK_TIERS.length-1];
+  const tier = CUBE_AVG[t];
+  const depthKeys = Object.keys(tier).map(Number).sort((a,b) => a-b);
+  const dk = depthKeys.find(k => k >= width) || depthKeys[depthKeys.length - 1];
+  const price = tier[dk][fidx];
+  const mat = (document.getElementById('material')?.value || '').toLowerCase();
+  const grayFactor = (mat.includes('grey') || mat.includes('gray')) ? 0.9 : 1;
+  return +(price * grayFactor).toFixed(2);
+}
 
 // ─────────────────────────────────────────────
 //  ROW ADD / DELETE
@@ -365,9 +535,12 @@ function addRow() {
     id: nextId++,
     phase: '',
     priority:'01',
+    category:'bands',
     mark:'', ticketNo:'', qty:1,
     thick:'', width:'', length:'',
-    mill:false, sis:false, profiled:false, cnc:false, extRet:false, intRet:false
+    edge:false,
+    mill:false, sis:false, profiled:false, cnc:false, extRet:false, intRet:false,
+    finish:'', unitPrice:'', _priceManual:false
   };
   rows.push(row);
   const tbody = document.getElementById('tableBody');
@@ -386,43 +559,137 @@ function deleteRow(id) {
   syncUI();
 }
 
+function refreshRow(id) {
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+  const tr = document.querySelector(`tr[data-rid="${id}"]`);
+  if (!tr) return;
+  tr.innerHTML = rowHTML(row, rows.indexOf(row) + 1);
+  const needsAutoPrice = !row._priceManual && (row.category === 'material15' || (row.finish && row.finish !== 'custom'));
+  if (needsAutoPrice) tryAutoPrice(row, tr);
+  recalcRow(id, tr);
+}
 
 // ─────────────────────────────────────────────
 //  ROW HTML TEMPLATE
 // ─────────────────────────────────────────────
 function rowHTML(r, idx) {
   const hint = cfg.dimFmt==='frac' ? 'e.g. 2 1/4' : 'e.g. 2.25';
-  const cfPc  = calcCF(parseDim(r.thick), parseDim(r.width), parseDim(r.length));
-  const totCF = cfPc * (parseInt(r.qty)||1);
+  const cat  = r.category || 'bands';
+  const actualT = cat === 'material15' ? 1.5 : parseDim(r.thick);
+  const w = parseDim(r.width), l = parseDim(r.length);
+  // Billing thickness for bands: snap to ceiling tier (matches SPS billingH logic)
+  const billingT = cat === 'bands'
+    ? (THICK_TIERS.find(tier => tier >= actualT) || THICK_TIERS[THICK_TIERS.length-1])
+    : actualT;
+  const cfPc  = calcCF(actualT, w, l);   // display CF uses actual dimensions
+  const pricingCfPc = cat === 'bands' ? calcCF(billingT, w, l) : cfPc;  // pricing CF uses billing tier
+  const qty   = parseInt(r.qty) || 1;
+  const totCF = cfPc * qty;
+  const up    = parseFloat(r.unitPrice) || 0;
   const dec   = cfg.dec;
+
+  // Max dimension validation (matches SPS limits)
+  const maxDim   = cat === 'piercaps' ? 36 : 24;
+  const checkDim = cat === 'piercaps' ? Math.max(w, l) : w;
+  const hasError = checkDim > maxDim && checkDim > 0;
+
+  // Edge billing applies to bands and material15
+  const edgeRateLF = ((cat === 'bands' || cat === 'material15') && r.edge) ? (EDGE_RATES_LF[r.finish] || 0) : 0;
+  const edgeTotLF  = ((cat === 'bands' || cat === 'material15') && r.edge && l > 0) ? (l / 12) * qty : 0;
+
+  // Profiled surcharge for steps: +$20/LF (matches SPS side-panel option)
+  const profiledAddonPerLF = (cat === 'steps' && r.profiled) ? 20 : 0;
+
+  // Line total branches by category UOM
+  let lineTotAmt = 0;
+  if (!hasError) {
+    if (cat === 'piercaps') {
+      lineTotAmt = up * qty;
+    } else if (cat === 'steps') {
+      const lfPc = l > 0 ? l / 12 : 0;
+      lineTotAmt = (up + profiledAddonPerLF) * lfPc * qty;
+    } else if (cat === 'material15') {
+      const lfPc = l > 0 ? l / 12 : 0;
+      lineTotAmt = up * lfPc * qty + edgeTotLF * edgeRateLF;
+    } else {
+      lineTotAmt = up * (pricingCfPc * qty) + edgeTotLF * edgeRateLF;
+    }
+  }
 
   const cfPcHTML = cfPc > 0
     ? `<div class="cv">${cfPc.toFixed(dec)}</div><div class="cs">CF/pc</div>`
     : `<span class="ce">—</span>`;
   const totHTML = totCF > 0
-    ? `<div class="cv cv-lg">${totCF.toFixed(dec)}</div><div class="cs">${parseInt(r.qty)||1} × ${cfPc.toFixed(dec)}</div>`
+    ? `<div class="cv cv-lg">${totCF.toFixed(dec)}</div><div class="cs">${qty} × ${cfPc.toFixed(dec)}</div>`
     : `<span class="ce">—</span>`;
 
-  const chk = (f, title) =>
-    `<td class="check-cell"><button class="chk${r[f]?' on':''}" data-c="${f}" title="${title}" onclick="toggleChk(${r.id},'${f}',this)"></button></td>`;
+  let lineHTML;
+  if (hasError) {
+    lineHTML = `<span style="color:var(--danger);font-weight:700;font-size:11px">⚠ Max ${maxDim}"</span>`;
+  } else if (lineTotAmt > 0) {
+    let breakdown;
+    if (cat === 'piercaps') {
+      breakdown = `${qty} ea × $${up.toFixed(2)}/ea`;
+    } else if (cat === 'steps') {
+      const totLF = (l > 0 ? l / 12 : 0) * qty;
+      const effRate = up + profiledAddonPerLF;
+      breakdown = `${totLF.toFixed(2)} LF × $${effRate.toFixed(2)}/LF${profiledAddonPerLF > 0 ? '<span class="cs-edge"> (incl. +$20 profiled)</span>' : ''}`;
+    } else if (cat === 'material15') {
+      const totLF = (l > 0 ? l / 12 : 0) * qty;
+      breakdown = `${totLF.toFixed(2)} LF × $${up.toFixed(2)}/LF${edgeTotLF > 0 ? `<span class="cs-edge"> + ${edgeTotLF.toFixed(2)} LF × $${edgeRateLF}</span>` : ''}`;
+    } else {
+      const edgeCost = edgeTotLF * edgeRateLF;
+      const usedCF = pricingCfPc * qty;
+      breakdown = `${usedCF.toFixed(dec)} CF × $${up.toFixed(2)}${billingT !== actualT ? `<span class="cs-edge"> (billed @ ${billingT}")</span>` : ''}${edgeCost>0?`<span class="cs-edge"> + ${edgeTotLF.toFixed(2)} LF × $${edgeRateLF}</span>`:''}`;
+    }
+    lineHTML = `<div class="cv-price">$${lineTotAmt.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="cs">${breakdown}</div>`;
+  } else {
+    lineHTML = `<span class="ce">—</span>`;
+  }
+  const upPlaceholder = cat === 'piercaps' ? '$/ea' : (cat === 'steps' || cat === 'material15') ? '$/LF' : '$/CF';
+
+  const chk = (f, title) => {
+    const cls = f==='edge' ? (r[f]?' edge-on':'') : (r[f]?' on':'');
+    return `<td class="check-cell"><button class="chk${cls}" data-c="${f}" title="${title}" onclick="toggleChk(${r.id},'${f}',this)"></button></td>`;
+  };
 
   return `
-    <td><input class="ti" style="text-align:center;font-weight:700" data-f="phase" value="${esc(r.phase)}" placeholder="B" maxlength="2" title="Phase"></td>
+    <td data-row-error="${hasError}" ><input class="ti" style="text-align:center;font-weight:700" data-f="phase" value="${esc(r.phase)}" placeholder="B" maxlength="2" title="Phase"></td>
     <td><input class="ti" style="text-align:center;font-weight:700" data-f="priority" value="${esc(r.priority)}" placeholder="01" maxlength="4" title="Priority"></td>
+    <td style="padding:3px 4px">
+      <select class="ti" style="font-size:11px;padding:4px 3px" data-f="category" title="Product Category">
+        <option value="bands"${cat==='bands'?' selected':''}>Bands/Coping</option>
+        <option value="piercaps"${cat==='piercaps'?' selected':''}>Pier Caps</option>
+        <option value="steps"${cat==='steps'?' selected':''}>Steps/Mantels</option>
+        <option value="material15"${cat==='material15'?' selected':''}>1.5" Material</option>
+      </select>
+    </td>
     <td><input class="ti" style="font-weight:700;letter-spacing:.04em" data-f="mark" value="${esc(r.mark)}" placeholder="A001" title="Profile Mark (character + ticket no.)"></td>
     <td><input class="ti" style="text-align:center" data-f="ticketNo" value="${esc(r.ticketNo)}" placeholder="001" title="Ticket Number" oninput="autoMark(${r.id},this.value)"></td>
     <td><input class="ti" type="text" inputmode="numeric" style="text-align:right" data-f="qty" value="${r.qty}" title="Quantity"></td>
-    <td><input class="ti" data-f="thick" value="${esc(r.thick)}" placeholder="${hint}" title="Thickness in inches"></td>
+    ${cat === 'material15'
+      ? `<td class="calc-cell" style="background:#F0FDF4"><div style="font-weight:700;color:#15803D;font-size:13px;text-align:center">1½"</div><div style="font-size:9px;color:var(--g400);text-align:center;margin-top:1px">fixed</div></td>`
+      : `<td><input class="ti" data-f="thick" value="${esc(r.thick)}" placeholder="${hint}" title="Thickness in inches"></td>`
+    }
     <td><input class="ti" data-f="width" value="${esc(r.width)}" placeholder="${hint}" title="Width/Height in inches"></td>
     <td><input class="ti" data-f="length" value="${esc(r.length)}" placeholder="${hint}" title="Length in inches"></td>
     <td class="calc-cell cf-bg"><div class="cf-pc">${cfPcHTML}</div></td>
     <td class="calc-cell total-bg"><div class="tot-cf">${totHTML}</div></td>
+    ${chk('edge','Edge finish — bills 1 long edge at finish rate ($/LF), matching SPS EDGE_RATES')}
     ${chk('mill','Mill')}
     ${chk('sis','SIS — Sawn In Sides')}
     ${chk('profiled','Profiled Edge')}
     ${chk('cnc','CNC Machining')}
     ${chk('extRet','Outside Returns')}
     ${chk('intRet','Inside Returns')}
+    <td style="padding:3px 4px">
+      <select class="ti" style="font-size:11px;padding:4px 3px" data-f="finish" title="${cat === 'material15' ? 'Edge finish (1.5\" Material — adds $/LF)' : 'Finish / Profile Type — auto-fills price'}">
+        ${finishOptions(cat, r.finish)}
+      </select>
+    </td>
+    <td style="padding:3px 5px"><input class="ti${!r._priceManual && r.unitPrice ? ' auto-price' : ''}" type="text" inputmode="decimal" style="text-align:right" data-f="unitPrice" value="${esc(r.unitPrice)}" placeholder="${upPlaceholder}" title="Unit Price (${upPlaceholder})${!r._priceManual && r.unitPrice ? ' — auto-priced' : ''}"></td>
+    <td class="calc-cell price-bg"><div class="line-total">${lineHTML}</div></td>
     <td style="text-align:center"><button class="btn-del" onclick="deleteRow(${r.id})" title="Remove row">&#10005;</button></td>
   `;
 }
@@ -441,6 +708,36 @@ function autoMark(id, ticketVal) {
 }
 
 // ─────────────────────────────────────────────
+//  AUTO PRICE HELPER
+// ─────────────────────────────────────────────
+function tryAutoPrice(row, tr) {
+  if (row._priceManual) return;
+  const cat = row.category || 'bands';
+  // material15 doesn't need a finish selection to auto-price
+  if (cat !== 'material15' && (!row.finish || row.finish === 'custom')) return;
+  let price = null;
+  if (cat === 'piercaps') {
+    price = lookupPierCap(parseDim(row.thick), parseDim(row.width), parseDim(row.length), row.finish);
+  } else if (cat === 'steps') {
+    price = lookupSteps(parseDim(row.thick), parseDim(row.width), row.finish);
+  } else if (cat === 'material15') {
+    price = lookupMaterial15(parseDim(row.width));
+  } else {
+    price = lookupCubeAvg(parseDim(row.thick), parseDim(row.width), row.finish);
+  }
+  if (price === null) return;
+  row.unitPrice = price.toString();
+  if (!tr) tr = document.querySelector(`tr[data-rid="${row.id}"]`);
+  const upEl = tr && tr.querySelector('[data-f="unitPrice"]');
+  if (upEl) {
+    upEl.value = row.unitPrice;
+    upEl.classList.add('auto-price');
+    const uom = cat === 'piercaps' ? 'ea' : (cat === 'steps' || cat === 'material15') ? 'LF' : 'CF';
+    upEl.title = `Auto: $${price}/${uom}`;
+  }
+}
+
+// ─────────────────────────────────────────────
 //  EVENT DELEGATION
 // ─────────────────────────────────────────────
 document.getElementById('tableBody').addEventListener('input', e => {
@@ -455,9 +752,11 @@ document.getElementById('tableBody').addEventListener('input', e => {
 
   if (f === 'qty') row.qty = parseInt(el.value) || 1;
   else if (f === 'mark') { row.mark = el.value; row._markManual = !!el.value; }
+  else if (f === 'unitPrice') { row.unitPrice = el.value; row._priceManual = !!el.value; }
   else row[f] = el.value;
 
-  if (['thick','width','length','qty'].includes(f)) {
+  if (['thick','width','length','qty','unitPrice'].includes(f)) {
+    if (['thick','width'].includes(f)) tryAutoPrice(row, tr);
     recalcRow(id, tr);
     updateTotals();
   }
@@ -467,14 +766,29 @@ document.getElementById('tableBody').addEventListener('change', e => {
   const el = e.target;
   const f  = el.dataset.f;
   if (!f) return;
-  const id  = parseInt(el.closest('tr').dataset.rid);
+  const tr  = el.closest('tr');
+  const id  = parseInt(tr.dataset.rid);
   const row = rows.find(r => r.id === id);
   if (!row) return;
   if (f === 'qty') row.qty = parseInt(el.value) || 1;
   else if (f === 'mark') { row.mark = el.value; row._markManual = !!el.value; }
-  else row[f] = el.value;
-  if (['thick','width','length','qty'].includes(f)) {
-    recalcRow(id, el.closest('tr'));
+  else if (f === 'unitPrice') { row.unitPrice = el.value; row._priceManual = !!el.value; }
+  else if (f === 'finish') {
+    row.finish = el.value;
+    if (el.value !== 'custom') { row._priceManual = false; tryAutoPrice(row, tr); }
+  } else if (f === 'category') {
+    row.category = el.value;
+    // Reset finish/price if not valid for new category
+    const validFinishes = (CATEGORY_FINISHES[el.value] || []).map(([v]) => v);
+    if (!validFinishes.includes(row.finish)) { row.finish = ''; row.unitPrice = ''; row._priceManual = false; }
+    // 1.5" material: lock thickness only
+    if (el.value === 'material15') { row.thick = '1.5'; row._priceManual = false; }
+    refreshRow(id);
+    updateTotals();
+    return;
+  } else row[f] = el.value;
+  if (['thick','width','length','qty','unitPrice','finish'].includes(f)) {
+    recalcRow(id, tr);
     updateTotals();
   }
 });
@@ -483,7 +797,17 @@ function toggleChk(id, field, btn) {
   const row = rows.find(r => r.id === id);
   if (!row) return;
   row[field] = !row[field];
-  btn.classList.toggle('on', row[field]);
+  if (field === 'edge') {
+    btn.classList.toggle('edge-on', row[field]);
+    recalcRow(id);
+    updateTotals();
+  } else if (field === 'profiled' && (row.category || 'bands') === 'steps') {
+    btn.classList.toggle('on', row[field]);
+    recalcRow(id);
+    updateTotals();
+  } else {
+    btn.classList.toggle('on', row[field]);
+  }
 }
 
 // ─────────────────────────────────────────────
@@ -494,13 +818,48 @@ function recalcRow(id, tr) {
   if (!tr) return;
   const row = rows.find(r => r.id === id);
   if (!row) return;
-  const cfPc  = calcCF(parseDim(row.thick), parseDim(row.width), parseDim(row.length));
-  const qty   = parseInt(row.qty) || 1;
+  const cat = row.category || 'bands';
+  const actualT = cat === 'material15' ? 1.5 : parseDim(row.thick);
+  const w = parseDim(row.width), l = parseDim(row.length);
+  const billingT = cat === 'bands'
+    ? (THICK_TIERS.find(tier => tier >= actualT) || THICK_TIERS[THICK_TIERS.length-1])
+    : actualT;
+  const cfPc = calcCF(actualT, w, l);
+  const pricingCfPc = cat === 'bands' ? calcCF(billingT, w, l) : cfPc;
+  const qty = parseInt(row.qty) || 1;
   const totCF = cfPc * qty;
-  const dec   = cfg.dec;
+  const up = parseFloat(row.unitPrice) || 0;
+  const dec = cfg.dec;
 
-  const cfPcEl  = tr.querySelector('.cf-pc');
-  const totCFEl = tr.querySelector('.tot-cf');
+  // Max dimension validation
+  const maxDim   = cat === 'piercaps' ? 36 : 24;
+  const checkDim = cat === 'piercaps' ? Math.max(w, l) : w;
+  const hasError = checkDim > maxDim && checkDim > 0;
+  tr.classList.toggle('row-error', hasError);
+  // propagate to rowHTML's data-row-error marker so updateTotals can read it
+  const firstTd = tr.querySelector('td[data-row-error]');
+  if (firstTd) firstTd.dataset.rowError = String(hasError);
+
+  const edgeRateLF = ((cat === 'bands' || cat === 'material15') && row.edge) ? (EDGE_RATES_LF[row.finish] || 0) : 0;
+  const edgeTotLF  = ((cat === 'bands' || cat === 'material15') && row.edge && l > 0) ? (l / 12) * qty : 0;
+  const profiledAddonPerLF = (cat === 'steps' && row.profiled) ? 20 : 0;
+
+  let lineTotAmt = 0;
+  if (!hasError) {
+    if (cat === 'piercaps') {
+      lineTotAmt = up * qty;
+    } else if (cat === 'steps') {
+      lineTotAmt = (up + profiledAddonPerLF) * (l > 0 ? l / 12 : 0) * qty;
+    } else if (cat === 'material15') {
+      lineTotAmt = up * (l > 0 ? l / 12 : 0) * qty + edgeTotLF * edgeRateLF;
+    } else {
+      lineTotAmt = up * (pricingCfPc * qty) + edgeTotLF * edgeRateLF;
+    }
+  }
+
+  const cfPcEl      = tr.querySelector('.cf-pc');
+  const totCFEl     = tr.querySelector('.tot-cf');
+  const lineTotalEl = tr.querySelector('.line-total');
 
   if (cfPcEl) cfPcEl.innerHTML = cfPc > 0
     ? `<div class="cv">${cfPc.toFixed(dec)}</div><div class="cs">CF/pc</div>`
@@ -509,23 +868,83 @@ function recalcRow(id, tr) {
   if (totCFEl) totCFEl.innerHTML = totCF > 0
     ? `<div class="cv cv-lg">${totCF.toFixed(dec)}</div><div class="cs">${qty} × ${cfPc.toFixed(dec)}</div>`
     : `<span class="ce">—</span>`;
+
+  if (lineTotalEl) {
+    if (hasError) {
+      lineTotalEl.innerHTML = `<span style="color:var(--danger);font-weight:700;font-size:11px">⚠ Max ${maxDim}"</span>`;
+    } else if (lineTotAmt > 0) {
+      let breakdown;
+      if (cat === 'piercaps') {
+        breakdown = `${qty} ea × $${up.toFixed(2)}/ea`;
+      } else if (cat === 'steps') {
+        const totLF = (l > 0 ? l / 12 : 0) * qty;
+        const effRate = up + profiledAddonPerLF;
+        breakdown = `${totLF.toFixed(2)} LF × $${effRate.toFixed(2)}/LF${profiledAddonPerLF > 0 ? '<span class="cs-edge"> (incl. +$20 profiled)</span>' : ''}`;
+      } else if (cat === 'material15') {
+        const totLF = (l > 0 ? l / 12 : 0) * qty;
+        breakdown = `${totLF.toFixed(2)} LF × $${up.toFixed(2)}/LF${edgeTotLF > 0 ? `<span class="cs-edge"> + ${edgeTotLF.toFixed(2)} LF × $${edgeRateLF}</span>` : ''}`;
+      } else {
+        const edgeCost = edgeTotLF * edgeRateLF;
+        const usedCF = pricingCfPc * qty;
+        breakdown = `${usedCF.toFixed(dec)} CF × $${up.toFixed(2)}${billingT !== actualT ? `<span class="cs-edge"> (billed @ ${billingT}")</span>` : ''}${edgeCost>0?`<span class="cs-edge"> + ${edgeTotLF.toFixed(2)} LF × $${edgeRateLF}</span>`:''}`;
+      }
+      lineTotalEl.innerHTML = `<div class="cv-price">$${lineTotAmt.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</div><div class="cs">${breakdown}</div>`;
+    } else {
+      lineTotalEl.innerHTML = `<span class="ce">—</span>`;
+    }
+  }
 }
 
 // ─────────────────────────────────────────────
 //  TOTALS
 // ─────────────────────────────────────────────
 function updateTotals() {
-  let pcs = 0, cf = 0;
+  let pcs = 0, cf = 0, subtotal = 0;
   rows.forEach(r => {
+    const cat = r.category || 'bands';
     const q = parseInt(r.qty) || 1;
+    const actualT = cat === 'material15' ? 1.5 : parseDim(r.thick);
+    const w = parseDim(r.width), l = parseDim(r.length);
+    // Skip errored rows (exceed max dimension)
+    const maxDim = cat === 'piercaps' ? 36 : 24;
+    const checkDim = cat === 'piercaps' ? Math.max(w, l) : w;
+    if (checkDim > maxDim && checkDim > 0) return;
     pcs += q;
-    cf  += calcCF(parseDim(r.thick), parseDim(r.width), parseDim(r.length)) * q;
+    cf += calcCF(actualT, w, l) * q;
+    const up = parseFloat(r.unitPrice) || 0;
+    if (up > 0) {
+      if (cat === 'piercaps') {
+        subtotal += up * q;
+      } else if (cat === 'steps') {
+        const profiledAddon = r.profiled ? 20 : 0;
+        subtotal += (up + profiledAddon) * (l > 0 ? l / 12 : 0) * q;
+      } else if (cat === 'material15') {
+        const edgeRateLF = r.edge ? (EDGE_RATES_LF[r.finish] || 0) : 0;
+        const edgeLF = (r.edge && l > 0) ? (l / 12) * q : 0;
+        subtotal += up * (l > 0 ? l / 12 : 0) * q + edgeLF * edgeRateLF;
+      } else {
+        const billingT = THICK_TIERS.find(tier => tier >= actualT) || THICK_TIERS[THICK_TIERS.length-1];
+        const pricingCF = calcCF(billingT, w, l) * q;
+        const edgeRateLF = r.edge ? (EDGE_RATES_LF[r.finish] || 0) : 0;
+        const edgeLF = (r.edge && l > 0) ? (l / 12) * q : 0;
+        subtotal += pricingCF * up + edgeLF * edgeRateLF;
+      }
+    }
   });
   const dec = cfg.dec;
   document.getElementById('tot-pcs').textContent = pcs.toLocaleString();
   document.getElementById('tot-cf').textContent  = cf.toFixed(dec) + ' CF';
   document.getElementById('tot-wt').textContent  = Math.round(cf * cfg.weightPerCF).toLocaleString() + ' LBS';
   document.getElementById('tot-rem').textContent = cf.toFixed(dec) + ' CF';
+
+  const hasSubtotal = subtotal > 0;
+  document.getElementById('subtotalDivider').style.display = hasSubtotal ? '' : 'none';
+  document.getElementById('subtotalLabel').style.display   = hasSubtotal ? '' : 'none';
+  document.getElementById('tot-subtotal').style.display    = hasSubtotal ? '' : 'none';
+  if (hasSubtotal) {
+    document.getElementById('tot-subtotal').textContent =
+      '$' + subtotal.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+  }
 }
 
 function syncUI() {
@@ -542,6 +961,7 @@ function openSettings() {
   document.getElementById('s-weight').value = cfg.weightPerCF;
   document.getElementById('s-dec').value    = cfg.dec;
   document.getElementById('s-dim').value    = cfg.dimFmt;
+  document.getElementById('s-edge').value   = cfg.edgeBite;
   document.getElementById('settingsOverlay').classList.add('open');
 }
 function closeSettings() {
@@ -551,6 +971,7 @@ function applySettings() {
   cfg.weightPerCF = parseFloat(document.getElementById('s-weight').value) || 150;
   cfg.dec         = parseInt(document.getElementById('s-dec').value) || 3;
   cfg.dimFmt      = document.getElementById('s-dim').value;
+  cfg.edgeBite    = parseFloat(document.getElementById('s-edge').value) || 1;
   closeSettings();
   // Re-render all calculated cells
   rows.forEach(r => recalcRow(r.id));
@@ -566,17 +987,46 @@ function printPage() { window.print(); }
 function exportCSV() {
   if (!rows.length) { toast('No rows to export'); return; }
   const dec = cfg.dec;
-  const hdr = ['Phase','Priority','Profile Mark','Ticket No','Qty','Thick(in)','Width(in)','Length(in)','CF/PC','Total CF','Mill','SIS','Profiled','CNC','Ext Returns','Int Returns'];
+  const finishLabel = {sqCut:'Sq. Cut',rf1l:'RF 1L',bnbv1l:'BN/BV 1L',slope1:'1 Slope',saddleback:'Saddleback',custom:'Custom'};
+  const catLabel = {bands:'Bands/Coping',piercaps:'Pier Caps',steps:'Steps/Mantels',material15:'1.5" Material'};
+  const hdr = ['Phase','Priority','Category','Profile Mark','Ticket No','Qty','Thick(in)','Width(in)','Length(in)','CF/PC','Total CF','Edge','Mill','SIS','Profiled','CNC','Ext Returns','Int Returns','Finish Type','Unit Price','Line Total'];
   const body = rows.map((r,i) => {
-    const cfPc = calcCF(parseDim(r.thick), parseDim(r.width), parseDim(r.length));
-    const qty  = parseInt(r.qty) || 1;
-    return [r.phase, r.priority, r.mark, r.ticketNo, qty,
-      parseDim(r.thick)||'', parseDim(r.width)||'', parseDim(r.length)||'',
-      cfPc.toFixed(dec), (cfPc*qty).toFixed(dec),
+    const cat = r.category || 'bands';
+    const actualT = cat === 'material15' ? 1.5 : parseDim(r.thick);
+    const w = parseDim(r.width), l = parseDim(r.length);
+    const maxDim = cat === 'piercaps' ? 36 : 24;
+    const checkDim = cat === 'piercaps' ? Math.max(w, l) : w;
+    if (checkDim > maxDim && checkDim > 0) return null; // skip error rows
+    const billingT = cat === 'bands'
+      ? (THICK_TIERS.find(tier => tier >= actualT) || THICK_TIERS[THICK_TIERS.length-1])
+      : actualT;
+    const cfPc  = calcCF(actualT, w, l);
+    const qty   = parseInt(r.qty) || 1;
+    const totCF = cfPc * qty;
+    const up    = parseFloat(r.unitPrice) || 0;
+    const edgeRateLF = ((cat === 'bands' || cat === 'material15') && r.edge) ? (EDGE_RATES_LF[r.finish] || 0) : 0;
+    const edgeLF = ((cat === 'bands' || cat === 'material15') && r.edge && l > 0) ? (l / 12) * qty : 0;
+    let lineTotal = 0;
+    if (cat === 'piercaps') {
+      lineTotal = up * qty;
+    } else if (cat === 'steps') {
+      lineTotal = (up + (r.profiled ? 20 : 0)) * (l > 0 ? l / 12 : 0) * qty;
+    } else if (cat === 'material15') {
+      lineTotal = up * (l > 0 ? l / 12 : 0) * qty + edgeLF * edgeRateLF;
+    } else {
+      lineTotal = up > 0 ? (calcCF(billingT, w, l) * qty * up + edgeLF * edgeRateLF) : 0;
+    }
+    return [r.phase, r.priority, catLabel[cat]||cat, r.mark, r.ticketNo, qty,
+      actualT||'', w||'', l||'',
+      cfPc.toFixed(dec), totCF.toFixed(dec),
+      r.edge ? `${edgeLF.toFixed(2)} LF @ $${edgeRateLF}/LF` : '',
       r.mill?'Y':'', r.sis?'Y':'', r.profiled?'Y':'',
-      r.cnc?'Y':'', r.extRet?'Y':'', r.intRet?'Y':''
+      r.cnc?'Y':'', r.extRet?'Y':'', r.intRet?'Y':'',
+      finishLabel[r.finish] || '',
+      up ? up.toFixed(2) : '',
+      lineTotal > 0 ? lineTotal.toFixed(2) : ''
     ].map(v=>`"${v}"`).join(',');
-  });
+  }).filter(Boolean);
   const proj = (document.getElementById('projectName').value||'TakeOffs').replace(/\s+/g,'_');
   const date = document.getElementById('dateField').value || new Date().toISOString().slice(0,10);
   const csv  = [hdr.join(','), ...body].join('\n');
@@ -624,6 +1074,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // Close modal on overlay click
   document.getElementById('settingsOverlay').addEventListener('click', e => {
     if (e.target === e.currentTarget) closeSettings();
+  });
+
+  // Recalculate auto-prices when material (Buff/Gray) changes
+  document.getElementById('material').addEventListener('change', () => {
+    rows.forEach(r => {
+      if (!r._priceManual && r.finish && r.finish !== 'custom') {
+        const tr = document.querySelector(`tr[data-rid="${r.id}"]`);
+        tryAutoPrice(r, tr);
+        recalcRow(r.id, tr);
+      }
+    });
+    updateTotals();
   });
 });
 </script>
